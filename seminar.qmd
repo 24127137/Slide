@@ -130,27 +130,25 @@ Thay vì chia theo quy trình công nghiệp như MQM (có cả lỗi định d�
 ::: {.column width="50%"}
 ### Thực nghiệm trên tiếng Ả Rập
 
-| Tiêu chí đo lường | Kết quả |
+| Chỉ số | Kết quả |
 |---|---:|
-| **IAA (Đồng thuận giữa các annotator)** | |
-| — Khớp nhóm lớn (6 bình diện) | **F1 = 0,662** |
-| — Khớp nhãn chi tiết (36 nhãn) | **F1 = 0,484** |
-| — Khớp toàn diện (Span + Nhãn + Severity) | **F1 = 0,388** |
-| **Tương quan metric tự động** | |
-| — Xếp hạng `spBLEU` vs. điểm LQM | **$\rho$ = 0,322** |
+| Đồng thuận: 6 nhóm lớn (F1) | **0,662** |
+| Đồng thuận: 36 nhãn chi tiết (F1) | **0,484** |
+| Khớp vùng lỗi, nhãn và mức độ (F1) | **0,388** |
+| `spBLEU` và LQM (Spearman) | **0,322** |
 :::
 ::: {.column width="48%"}
 
 ### Khoảng trống cần giải quyết
 
-- **Quá tải nhãn chi tiết:** IAA giảm mạnh từ **0,662 $\to$ 0,388** khi annotator phải chọn nhãn chi tiết và mức nghiêm trọng.
-- **Chưa đặc tả cho Anh–Việt:** Bài gốc thực nghiệm trên tiếng Ả Rập; chưa có quy tắc riêng cho hệ xưng hô, từ chỉ loại, dấu thanh tiếng Việt.
-- **Mới chỉ đối chiếu `spBLEU`:** Tương quan yếu ($\rho = 0,322$); chưa khảo sát neural metric (COMET, xCOMET) và LLM-judge trên Anh–Việt.
+- **Độ đồng thuận giảm** khi yêu cầu khớp chi tiết hơn.
+- **Chưa kiểm chứng LQM** cho dịch máy Anh–Việt.
+- **Cần đối chiếu thêm** COMET, xCOMET và LLM chấm điểm.
 :::
 ::::
 
-:::{.callout-note}
-**Định hướng của nhóm:** Khảo sát, tinh giản và đặc tả lại hệ thống nhãn LQM cho tiếng Việt (**LQM-VI**) thông qua đánh giá thử nghiệm, sau đó dùng chuẩn này kiểm chứng các metric tự động.
+::: {.callout-note appearance="simple"}
+**Định hướng:** Thử nghiệm bộ nhãn LQM-VI tinh giản, rồi dùng kết quả gán nhãn để kiểm chứng các metric tự động.
 :::
 
 ::: {.notes}
@@ -159,18 +157,28 @@ Số liệu thực nghiệm từ bài báo LQM gốc của Magdy et al. (2026) c
 
 ## 07. Định hướng và phạm vi nghiên cứu {.rq-slide}
 
-### Định hướng 
-- Chọn lọc tiêu chí phù hợp với đặc điểm tiếng Việt.
-- Kiểm tra khả năng sử dụng bộ tiêu chí của người đánh giá.
-- Khảo sát các lỗi mà metric tự động chưa phản ánh tốt.
-
+:::: {.columns}
+::: {.column width="40%"}
 ### Phạm vi
-- Dịch máy Anh-Việt.
-- Văn bản cấp câu và lượt hội thoại.
-- Không huấn luyện hoặc cải tiến mô hình dịch.
+
+- Dịch máy Anh–Việt ở cấp câu và lượt hội thoại.
+- Không huấn luyện hay cải tiến mô hình dịch.
+:::
+::: {.column width="60%"}
+### Đầu vào
+
+- Câu nguồn ($S$), ngữ cảnh nếu có ($C$) và bản dịch máy ($H$) từ nhiều hệ thống.
+
+### Đầu ra
+
+- **Người chấm:** Vị trí, loại lỗi, mức nghiêm trọng (LQM-VI) và điểm phạt.
+- **Metric tự động:** Điểm đánh giá để đối chiếu.
+:::
+::::
 
 ::: {.notes}
-Khoảng trống mà nhóm muốn khảo sát là khả năng áp dụng và hiệu chỉnh bộ tiêu chí cho những đặc điểm tiếng Việt, cùng các điểm mù của metric tự động. Nhóm tập trung vào việc xây dựng bộ tiêu chí phù hợp với dữ liệu Anh-Việt và khảo sát khả năng đánh giá các hiện tượng ngôn ngữ tiếng Việt của những metric hiện có. Nhóm chấp nhận biến thể vùng miền hợp lệ, không bắt buộc một phương ngữ đích khi đề bài không quy định. Không đánh giá OCR, lời nói, thơ hoặc dịch thuật pháp lý chuyên nghiệp. Nhóm khảo sát độ ổn định của metric trước các cách diễn đạt tương đương và khả năng nhận diện lỗi giao tiếp phụ thuộc ngữ cảnh.
+- Nhóm chấp nhận biến thể vùng miền hợp lệ nếu ngữ cảnh không yêu cầu phương ngữ cụ thể.
+- Từ cùng một bộ đầu vào, bài toán tạo ra hai luồng đầu ra song song (đánh giá lỗi của con người và điểm số metric tự động) để phục vụ bước đối chiếu ở các câu hỏi nghiên cứu tiếp theo.
 
 Định hướng đó được cụ thể hóa thành ba câu hỏi nghiên cứu.
 :::
