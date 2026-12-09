@@ -105,7 +105,7 @@ MQM không phải là một danh sách lỗi cố định mà là một hệ quy
 
 ## 05. LQM: Tái cấu trúc MQM theo cấp độ ngôn ngữ {.panel-slide}
 
-**LQM** (Magdy et al., 2026) kế thừa kiến trúc cây của MQM và tổ chức lại thành **6 bình diện ngôn ngữ học**:
+**LQM** (Magdy et al., 2026) kế thừa ma trận đánh giá và kiến trúc cây của MQM và tổ chức lại thành **6 bình diện ngôn ngữ học**:
 
 :::: {.table}
 
@@ -116,7 +116,7 @@ MQM không phải là một danh sách lỗi cố định mà là một hệ quy
 |Semantics (ngữ nghĩa) | Đúng nội dung? | *chó* thay vì *động vật* |
 |Morphosyntax (hình thái-cú pháp) | Đúng ngữ pháp? | Ba *con* sách |
 |Orthography (chính tả) | Đúng chính tả? | *Nghiêng cứu* thay vì *Nghiên cứu* |
-|Graphetics (biểu diễn ký tự) | Đúng mã hóa? | Ký tự hỏng |
+|Graphetics (biểu diễn ký tự) | Đúng mã hóa? | Ting Việt (Lỗi font) |
 
 ::::
 
@@ -154,7 +154,7 @@ Thay vì chia theo quy trình công nghiệp như MQM (có cả lỗi định d�
 :::
 
 ::: {.notes}
-Số liệu thực nghiệm từ bài báo LQM gốc của Magdy et al. (2026) cung cấp hai bằng chứng trực tiếp cho thiết kế của nhóm. Thứ nhất, xét về độ đồng thuận giữa các annotator (IAA), người chấm thống nhất khá tốt ở 6 nhóm bình diện lớn (F1 = 0,662), nhưng độ đồng thuận giảm mạnh xuống 0,484 khi phải chọn nhãn chi tiết trong hơn 30 nhãn lá, và chỉ còn 0,388 khi yêu cầu khớp đồng thời cả span, nhãn chi tiết và severity. Điều này cho thấy việc giữ nguyên cây nhãn quá chi tiết dễ gây nhầm lẫn, đòi hỏi nhóm phải rà soát, tinh giản và làm rõ ranh giới nhãn cho tiếng Việt thông qua quá trình khảo sát và đánh giá thử nghiệm (pilot) trước khi chốt bộ tiêu chí chính thức. Thứ hai, bài gốc tập trung thực nghiệm trên tiếng Ả Rập và mới chỉ đối chiếu LQM với spBLEU (tương quan Spearman đạt 0,322); điều này mở ra cơ hội để nhóm kiểm chứng trực tiếp các neural metric và LLM-as-a-judge trên dữ liệu Anh–Việt.
+Số liệu thực nghiệm từ bài báo LQM gốc của Magdy et al. (2026) cung cấp hai bằng chứng trực tiếp cho thiết kế của nhóm. Thứ nhất, xét về độ đồng thuận giữa các annotator (IAA), người chấm thống nhất khá tốt ở 6 nhóm bình diện lớn (F1 = 0,662), nhưng độ đồng thuận giảm mạnh xuống 0,484 khi phải chọn trong hơn 30 nhãn định sẵn, và chỉ còn 0,388 khi yêu cầu khớp đồng thời cả span, nhãn chi tiết và severity. Điều này cho thấy việc giữ nguyên cây nhãn quá chi tiết dễ gây nhầm lẫn, đòi hỏi nhóm phải rà soát, tinh giản và làm rõ ranh giới nhãn cho tiếng Việt thông qua quá trình khảo sát và đánh giá thử nghiệm (pilot) trước khi chốt bộ tiêu chí chính thức. Thứ hai, bài gốc tập trung thực nghiệm trên tiếng Ả Rập và mới chỉ đối chiếu LQM với spBLEU (tương quan Spearman đạt 0,322); điều này mở ra cơ hội để nhóm kiểm chứng trực tiếp các neural metric và LLM-as-a-judge trên dữ liệu Anh–Việt.
 :::
 
 ## 07. Định hướng và phạm vi nghiên cứu {.rq-slide}
