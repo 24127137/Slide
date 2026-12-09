@@ -1155,7 +1155,7 @@ margin-right: 0; }
 
 <section id="lqm-cho-đánh-giá-dịch-máy-anh-việt" class="slide level2 lqm-cover" data-footer="false">
 <h2>01. LQM cho đánh giá dịch máy Anh-Việt</h2>
-<h3 id="linguistic-quality-metrics-bộ-tiêu-chí-chất-lượng-ngôn-ngữ-cho-dịch-máy-anh-việt">Linguistic Quality Metrics (Bộ tiêu chí chất lượng ngôn ngữ) cho dịch máy Anh-Việt</h3>
+<h3 id="hiệu-chỉnh-bộ-tiêu-chí-lqm-và-kiểm-chứng-các-metric-đánh-giá-dịch-máy-anh-việt">Hiệu chỉnh bộ tiêu chí LQM và kiểm chứng các metric đánh giá dịch máy Anh-Việt</h3>
 <div class="eyebrow">
 <p>Seminar định hướng nghiên cứu</p>
 </div>
@@ -1183,40 +1183,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="bối-cảnh-nghiên-cứu" class="slide level2 panel-slide">
-<h2>02. Bối cảnh nghiên cứu</h2>
-<p>Bản dịch đúng nội dung chưa chắc phù hợp ngữ cảnh</p>
-<p><strong>Source (câu nguồn):</strong> Could you close the door, please?</p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="bản-a">Bản A</h3>
-<p>Bạn đóng cửa giúp mình nhé?</p>
-</div><div class="column" style="width:50%;">
-<h3 id="bản-b">Bản B</h3>
-<p>Đóng cửa ngay!</p>
-</div></div>
-<p>Cùng hành động, khác ý định giao tiếp.</p>
-<p><strong>Điểm chất lượng có phản ánh khác biệt này không?</strong></p>
-<div class="fragment">
-<p>Nhóm khảo sát vấn đề này bằng LQM và Meta-evaluation (đánh giá phương pháp đánh giá).</p>
-<aside class="notes">
-<p>Ví dụ minh họa, Bản B giữ hành động đóng cửa nhưng biến lời nhờ lịch sự thành mệnh lệnh. Khi có đủ ngữ cảnh, khác biệt này có thể được phân loại là lỗi ngữ dụng hoặc sắc thái tùy nguyên nhân. Tiếng Việt còn có hệ thống xưng hô, từ chỉ loại, hư từ và dấu thanh. Các hiện tượng đó thúc đẩy việc đánh giá dựa trên đặc điểm ngôn ngữ, thay vì chỉ kiểm tra bản dịch có giống bản tham chiếu hay không.</p>
-<p>Để trả lời câu hỏi này, trước hết cần phân biệt hai hướng đánh giá dịch máy.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</div>
-</section>
-<section id="các-hướng-đánh-giá-dịch-máy" class="slide level2">
-<h2>03. Các hướng đánh giá dịch máy</h2>
+<section id="bối-cảnh-các-hứng-đánh-giá-dịch-máy" class="slide level2">
+<h2>02. Bối cảnh: Các hứng đánh giá dịch máy</h2>
 <div class="columns">
 <div class="column" style="width:56%;">
 <h3 id="automatic-evaluation-đánh-giá-tự-động">Automatic evaluation (đánh giá tự động)</h3>
@@ -1253,14 +1221,13 @@ display:block!important;
 </div><div class="column" style="width:44%;">
 <h3 id="human-evaluation-đánh-giá-bởi-con-người">Human evaluation (đánh giá bởi con người)</h3>
 <ul>
-<li>Adequacy-Fluency (đúng nghĩa, trôi chảy).</li>
-<li>Multidimensional Quality Metrics (MQM — bộ tiêu chí chất lượng đa chiều), LQM.</li>
+<li><strong>Truyền thống:</strong> Chấm điểm tổng quát (<em>Adequacy – Fluency</em>).</li>
+<li><strong>Phân loại lỗi đa chiều:</strong> Xác định vị trí, loại lỗi và mức độ nghiêm trọng (<strong>MQM, LQM</strong>).</li>
 </ul>
-<p><strong>Meta-evaluation:</strong> đối chiếu metric (thước đo tự động) với đánh giá con người.</p>
+<p><strong>Meta-evaluation:</strong> Dùng đánh giá có cấu trúc của con người làm chuẩn đối chiếu để kiểm tra độ tin cậy của metric tự động.</p>
 </div></div>
 <aside class="notes">
-<p>Các metric tự động có cơ chế khác nhau: so khớp chuỗi, biểu diễn ngữ cảnh, mô hình học từ đánh giá con người hoặc LLM chấm theo rubric. Reference-free là cách phân loại theo đầu vào, không phải một họ kiến trúc tách biệt hoàn toàn với neural metric. MQM và LQM thuộc hướng đánh giá lỗi có cấu trúc, có thể ghi vị trí, loại lỗi và mức độ nghiêm trọng. Nhóm muốn biết metric tự động có phản ánh những khác biệt mà người đánh giá phát hiện hay không. Đây là meta-evaluation, không phải chỉ xếp hạng các translator.</p>
-<p>Trong các khung đánh giá lỗi của con người, vì sao nhóm chọn LQM?</p>
+<p>Nhóm metric tự động rất nhanh và phổ biến nhưng chủ yếu trả về một điểm số tổng hợp (trừ xCOMET có chỉ ra span lỗi). Ngược lại, đánh giá đa chiều của con người (MQM, LQM) bóc tách bản dịch theo từng vùng lỗi, loại lỗi và mức độ nghiêm trọng. Sự kết hợp giữa việc xây dựng chuẩn đánh giá con người và đối chiếu với metric tự động gọi là meta-evaluation.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1273,32 +1240,72 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="mqm-to-lqm-vì-sao-chọn-lqm" class="slide level2 panel-slide">
-<h2>04. MQM <span class="math inline">\(\to\)</span> LQM: vì sao chọn LQM?</h2>
+<section id="thách-thức-đặc-thù-của-tiếng-việt" class="slide level2 panel-slide">
+<h2>03. Thách thức đặc thù của tiếng Việt</h2>
+<p>Bản dịch <strong>đúng nghĩa từ vựng</strong> chưa chắc đã <strong>phù hợp trong tiếng Việt</strong></p>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3 id="mqm">MQM</h3>
-<div class="fragment">
+<h3 id="xưng-hô-vai-vế-xã-hội">1. Xưng hô &amp; Vai vế xã hội</h3>
+<p><em>Source:</em> “I’ll call you later.” <em>(Con nói với mẹ)</em></p>
 <ul>
-<li>Taxonomy (hệ thống phân loại lỗi) phân cấp, linh hoạt</li>
-<li>Đánh giá loại lỗi và Severity (mức độ nghiêm trọng)</li>
-<li>Có thể mở rộng theo nhiệm vụ</li>
+<li><strong>Bản dịch:</strong> <em>“Tôi gọi bạn sau.”</em></li>
+<li>Giữ đúng hành động, nhưng <strong>lệch vai vế giao tiếp</strong>.</li>
 </ul>
-</div>
 </div><div class="column" style="width:50%;">
-<h3 id="lqm">LQM</h3>
-<div class="fragment">
+<h3 id="từ-chỉ-loại-dấu-thanh">2. Từ chỉ loại &amp; Dấu thanh</h3>
+<p><em>Source:</em> “He bought three books.” / “Research”</p>
 <ul>
-<li>Kế thừa kiến trúc MQM</li>
-<li>Tổ chức lỗi theo cấp độ ngôn ngữ</li>
-<li>Phân biệt lỗi xưng hô, vai vế với lỗi làm thay đổi ý định giao tiếp.</li>
+<li><strong>Loại từ:</strong> <em>“Ba <strong>con</strong> sách”</em> (thiếu/sai từ chỉ loại).</li>
+<li><strong>Dấu thanh:</strong> <em>“<strong>Nghiêng</strong> cứu”</em> (lỗi chính tả làm đổi nghĩa).</li>
 </ul>
-</div>
 </div></div>
-<p><strong>Lý do chọn:</strong> phân tích lỗi theo cấp độ ngôn ngữ, đặc biệt là xưng hô, ngữ nghĩa và ý định giao tiếp.</p>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Câu hỏi đặt ra:</strong> Các khung đánh giá ngôn ngữ học hiện có (như LQM) có bao phủ và phân loại nhất quán những hiện tượng đặc thù này của tiếng Việt hay không?</p>
 <aside class="notes">
-<p>MQM là framework chung cho đánh giá chất lượng dịch, không chỉ dành cho ngôn ngữ chuẩn. LQM kế thừa cấu trúc cây và severity, đồng thời tổ chức lại các nhánh theo động cơ ngôn ngữ học. Ví dụ, một bản dịch xưng hô không phù hợp có thể cần phân biệt sai đối tượng tham chiếu với sai vai vế xã hội. LQM tạo cơ sở để nhóm xây dựng các phân biệt này một cách có hệ thống. Nhóm lựa chọn LQM vì cấu trúc phân loại theo cấp độ ngôn ngữ hỗ trợ phân tích riêng các lỗi xưng hô, ngữ nghĩa, ngữ dụng và ngữ pháp trong tiếng Việt.</p>
-<p>Sáu nhóm của LQM giúp nhận diện những hiện tượng nào?</p>
+<p>Từ cái nhìn tổng quát về 2 hướng đánh giá ở slide trước, thu hẹp bối cảnh dịch thuật Anh-Viêt. Chỉ ra tiếng Việt là ngôn ngữ đơn lập, không biến đổi hình thí theo thì hay số, nhưng lại phụ thuộc chặt chẽ vào hệ thống đại từ xưng hô theo vai vế xã hội, từ chỉ loại và dấu thanh làm đổi nghĩa. Từ những đặc điểm thực tế này, nhóm đặt câu hỏi mở về khả năng áp dụng của khung đánh giá ngôn ngữ học LQM cho tiếng Việt cũng như độ nhạy của các metric tự động hiện nay đối với các hiện tượng trên.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</div>
+</div>
+</div>
+</section>
+<section id="mqm-kiến-trúc-đánh-giá-lỗi-đa-chiều" class="slide level2 panel-slide">
+<h2>04. MQM: Kiến trúc đánh giá lỗi đa chiều</h2>
+<p><strong>Multidimensional Quality Metrics</strong> (Lommel et al., 2014) là framework chuẩn để thiết kế đánh giá chất lượng dịch.</p>
+<div class="columns">
+<div class="column" style="width:52%;">
+<h3 id="bản-chất-cấu-trúc">Bản chất cấu trúc</h3>
+<ul>
+<li><strong>Cây phân cấp (Taxonomy):</strong> Tổ chức lỗi từ tổng quát đến chi tiết, dễ mở rộng và giảm chồng chéo.</li>
+<li><strong>Ma trận 2 chiều:</strong> Đánh giá độc lập <strong>(Loại lỗi <span class="math inline">\(\times\)</span> Mức nghiêm trọng)</strong> thay vì gán điểm cứng.</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<h3 id="quy-trình-vận-hành">Quy trình vận hành</h3>
+<ol type="1">
+<li>Xác định vùng lỗi trên bản dịch (<em>span</em>).</li>
+<li>Phân loại nhánh lỗi trên cây.</li>
+<li>Gán mức nghiêm trọng (<em>Minor / Major / Critical</em>) và quy đổi điểm phạt.</li>
+</ol>
+</div></div>
+<aside class="notes">
+<p>MQM không phải là một danh sách lỗi cố định mà là một hệ quy tắc giúp xây dựng bộ tiêu chí đánh giá. Điểm cốt lõi của MQM nằm ở hai thiết kế: thứ nhất là cấu trúc cây phân cấp giúp tách bạch các nhóm lỗi và cho phép tùy biến nhánh theo từng dự án; thứ hai là tách rời bản chất lỗi khỏi mức độ nghiêm trọng (cùng một lỗi ngữ pháp nhưng có thể chỉ là Minor nếu không ảnh hưởng nghĩa, hoặc Major/Critical nếu làm sai lệch hoàn toàn thông điệp). Tuy nhiên, nhánh ngôn ngữ học của MQM gốc còn sơ sài và thiên về quy trình bản địa hóa công nghiệp.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1311,8 +1318,9 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="lqm-sáu-cấp-độ-ngôn-ngữ" class="slide level2 panel-slide">
-<h2>05. LQM: sáu cấp độ ngôn ngữ</h2>
+<section id="lqm-tái-cấu-trúc-mqm-theo-cấp-độ-ngôn-ngữ" class="slide level2 panel-slide">
+<h2>05. LQM: Tái cấu trúc MQM theo cấp độ ngôn ngữ</h2>
+<p><strong>LQM</strong> (Magdy et al., 2026) kế thừa kiến trúc cây của MQM và tổ chức lại thành <strong>6 bình diện ngôn ngữ học</strong>:</p>
 <div class="table">
 <table class="caption-top">
 <colgroup>
@@ -1361,10 +1369,8 @@ display:block!important;
 </tbody>
 </table>
 </div>
-<p>Kết quả gán nhãn: vị trí lỗi + loại lỗi + mức độ nghiêm trọng.</p>
 <aside class="notes">
-<p>Sáu nhóm là khung khảo sát ban đầu. LQM hỗ trợ mức lightweight và diagnostic; độ chi tiết cần cân bằng giữa giá trị phân tích và khả năng gán nhãn nhất quán. Các ví dụ trên slide đã được diễn giải cho bối cảnh tiếng Việt, không phải danh sách nguyên văn node gốc. Một lỗi có thể tác động nhiều cấp độ nhưng nhóm cần quy tắc chọn nhãn chính để tránh cộng điểm nhiều lần. Ví dụ, sai dấu thanh gây đổi nghĩa có thể ghi Orthography nếu nguyên nhân hình thức rõ, với severity phản ánh hậu quả đổi nghĩa. Nguồn: LQM paper, mục 4; lqm-vi-taxonomy-pruning.md.</p>
-<p>Kết quả nghiên cứu gốc cung cấp cơ sở nào cho hướng phát triển tiếng Việt?</p>
+<p>Thay vì chia theo quy trình công nghiệp như MQM (có cả lỗi định dạng giao diện UI), LQM sắp xếp lại cây lỗi dựa trên các tầng cấu trúc của ngôn ngữ học từ thấp lên cao: từ hiển thị ký tự, chính tả, cấu trúc từ-câu đến ngữ nghĩa, ngữ dụng và ngôn ngữ học xã hội. Cách phân tầng này giúp giải quyết các lỗi tinh tế trong dịch thuật, chẳng hạn phân biệt lỗi sai đối tượng tham chiếu (Semantics) với lỗi dùng sai đại từ theo vai vế giao tiếp (Sociolinguistics).</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1377,53 +1383,68 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="nghiên-cứu-gốc-và-cơ-sở-phát-triển" class="slide level2">
-<h2>06. Nghiên cứu gốc và cơ sở phát triển</h2>
+<section id="khoảng-trống-nghiên-cứu-động-lực-đề-tài" class="slide level2 panel-slide">
+<h2>06. Khoảng trống nghiên cứu &amp; Động lực đề tài</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3 id="kết-quả-trên-tiếng-ả-rập">Kết quả trên tiếng Ả Rập</h3>
+<h3 id="thực-nghiệm-trên-tiếng-ả-rập">Thực nghiệm trên tiếng Ả Rập</h3>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Chỉ số</th>
-<th style="text-align: right;">Giá trị</th>
+<th>Tiêu chí đo lường</th>
+<th style="text-align: right;">Kết quả</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Pearson: spBLEU-LQM</td>
-<td style="text-align: right;">0,289</td>
+<td><strong>IAA (Đồng thuận giữa các annotator)</strong></td>
+<td style="text-align: right;"></td>
 </tr>
 <tr class="even">
-<td>Spearman</td>
-<td style="text-align: right;">0,322</td>
+<td>— Khớp nhóm lớn (6 bình diện)</td>
+<td style="text-align: right;"><strong>F1 = 0,662</strong></td>
 </tr>
 <tr class="odd">
-<td>F1 span (vùng lỗi) chồng lấn</td>
-<td style="text-align: right;">0,821</td>
+<td>— Khớp nhãn chi tiết (36 nhãn)</td>
+<td style="text-align: right;"><strong>F1 = 0,484</strong></td>
 </tr>
 <tr class="even">
-<td>F1 nhãn chi tiết</td>
-<td style="text-align: right;">0,484</td>
+<td>— Khớp toàn diện (Span + Nhãn + Severity)</td>
+<td style="text-align: right;"><strong>F1 = 0,388</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Tương quan metric tự động</strong></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td>— Xếp hạng <code>spBLEU</code> vs. điểm LQM</td>
+<td style="text-align: right;"><strong><span class="math inline">\(\rho\)</span> = 0,322</strong></td>
 </tr>
 </tbody>
 </table>
-</div><div class="column" style="width:50%;">
-<h3 id="hai-phát-hiện-chính">Hai phát hiện chính:</h3>
+</div><div class="column" style="width:48%;">
+<h3 id="khoảng-trống-cần-giải-quyết">Khoảng trống cần giải quyết</h3>
 <ul>
-<li>Người đánh giá dễ thống nhất vị trí lỗi hơn loại lỗi chi tiết.</li>
-<li>Điểm spBLEU có tương quan thấp với điểm LQM.</li>
-</ul>
-<h3 id="định-hướng-của-nhóm">Định hướng của nhóm:</h3>
-<ul>
-<li>Tinh giản bộ tiêu chí cho dữ liệu tiếng Việt.</li>
-<li>Khảo sát thêm các metric đánh giá dịch máy.</li>
+<li><strong>Quá tải nhãn chi tiết:</strong> IAA giảm mạnh từ <strong>0,662 <span class="math inline">\(\to\)</span> 0,388</strong> khi annotator phải chọn nhãn chi tiết và mức nghiêm trọng.</li>
+<li><strong>Chưa đặc tả cho Anh–Việt:</strong> Bài gốc thực nghiệm trên tiếng Ả Rập; chưa có quy tắc riêng cho hệ xưng hô, từ chỉ loại, dấu thanh tiếng Việt.</li>
+<li><strong>Mới chỉ đối chiếu <code>spBLEU</code>:</strong> Tương quan yếu (<span class="math inline">\(\rho = 0,322\)</span>); chưa khảo sát neural metric (COMET, xCOMET) và LLM-judge trên Anh–Việt.</li>
 </ul>
 </div></div>
-<p><em>Magdy et al. (2026), §6.3-6.4.</em></p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Định hướng của nhóm:</strong> Khảo sát, tinh giản và đặc tả lại hệ thống nhãn LQM cho tiếng Việt (<strong>LQM-VI</strong>) thông qua đánh giá thử nghiệm, sau đó dùng chuẩn này kiểm chứng các metric tự động.</p>
+</div>
+</div>
+</div>
 <aside class="notes">
-<p>Theo ghi chú seminar, nghiên cứu gốc sử dụng 3.850 cặp câu và nhiều biến thể tiếng Ả Rập. F1 vùng lỗi chồng lấn cao hơn F1 nhãn chi tiết, cho thấy cần phân biệt khả năng phát hiện vị trí lỗi với khả năng thống nhất loại lỗi. Kết quả tương quan với spBLEU tạo cơ sở để nhóm mở rộng khảo sát sang các metric hiện đại như BERTScore, COMET và LLM judge. Nhóm đề xuất khảo sát thêm các metric hiện đại và xây dựng bộ nhãn vừa đủ chi tiết cho tiếng Việt.</p>
-<p>Từ hai phát hiện này, nhóm xác định phạm vi và hướng nghiên cứu.</p>
+<p>Số liệu thực nghiệm từ bài báo LQM gốc của Magdy et al. (2026) cung cấp hai bằng chứng trực tiếp cho thiết kế của nhóm. Thứ nhất, xét về độ đồng thuận giữa các annotator (IAA), người chấm thống nhất khá tốt ở 6 nhóm bình diện lớn (F1 = 0,662), nhưng độ đồng thuận giảm mạnh xuống 0,484 khi phải chọn nhãn chi tiết trong hơn 30 nhãn lá, và chỉ còn 0,388 khi yêu cầu khớp đồng thời cả span, nhãn chi tiết và severity. Điều này cho thấy việc giữ nguyên cây nhãn quá chi tiết dễ gây nhầm lẫn, đòi hỏi nhóm phải rà soát, tinh giản và làm rõ ranh giới nhãn cho tiếng Việt thông qua quá trình khảo sát và đánh giá thử nghiệm (pilot) trước khi chốt bộ tiêu chí chính thức. Thứ hai, bài gốc tập trung thực nghiệm trên tiếng Ả Rập và mới chỉ đối chiếu LQM với spBLEU (tương quan Spearman đạt 0,322); điều này mở ra cơ hội để nhóm kiểm chứng trực tiếp các neural metric và LLM-as-a-judge trên dữ liệu Anh–Việt.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;

@@ -4,7 +4,7 @@ lang: vi
 ---
 ## 01. LQM cho đánh giá dịch máy Anh-Việt {data-footer="false" .lqm-cover}
 
-### Linguistic Quality Metrics (Bộ tiêu chí chất lượng ngôn ngữ) cho dịch máy Anh-Việt
+### Hiệu chỉnh bộ tiêu chí LQM và kiểm chứng các metric đánh giá dịch máy Anh-Việt
 
 ::: {.eyebrow}
 Seminar định hướng nghiên cứu
@@ -22,39 +22,7 @@ Seminar định hướng nghiên cứu
 Seminar trình bày định hướng đánh giá chất lượng dịch máy Anh-Việt. Nhóm đã xây dựng thiết kế thực nghiệm và bộ 27 tiêu chí đề xuất. Bài trình bày đi từ cơ sở chọn LQM đến cách xây dựng dữ liệu, gán nhãn và đối chiếu các phương pháp đánh giá. Pilot sẽ xác nhận phạm vi áp dụng trước khi khóa bộ tiêu chí.
 :::
 
-## 02. Bối cảnh nghiên cứu {.panel-slide}
-
-Bản dịch đúng nội dung chưa chắc phù hợp ngữ cảnh 
-
-**Source (câu nguồn):** Could you close the door, please?
-
-:::: {.columns}
-::: {.column width="50%"}
-### Bản A
-Bạn đóng cửa giúp mình nhé?
-:::
-::: {.column width="50%"}
-### Bản B
-Đóng cửa ngay!
-:::
-::::
-
-Cùng hành động, khác ý định giao tiếp.
-
-**Điểm chất lượng có phản ánh khác biệt này không?**
-
-. . .
-
-
-Nhóm khảo sát vấn đề này bằng LQM và Meta-evaluation (đánh giá phương pháp đánh giá).
-
-::: {.notes}
-Ví dụ minh họa, Bản B giữ hành động đóng cửa nhưng biến lời nhờ lịch sự thành mệnh lệnh. Khi có đủ ngữ cảnh, khác biệt này có thể được phân loại là lỗi ngữ dụng hoặc sắc thái tùy nguyên nhân. Tiếng Việt còn có hệ thống xưng hô, từ chỉ loại, hư từ và dấu thanh. Các hiện tượng đó thúc đẩy việc đánh giá dựa trên đặc điểm ngôn ngữ, thay vì chỉ kiểm tra bản dịch có giống bản tham chiếu hay không.
-
-Để trả lời câu hỏi này, trước hết cần phân biệt hai hướng đánh giá dịch máy.
-:::
-
-## 03. Các hướng đánh giá dịch máy
+## 02. Bối cảnh: Các hứng đánh giá dịch máy
 
 :::: {.columns}
 ::: {.column width="56%"}
@@ -72,53 +40,75 @@ Ví dụ minh họa, Bản B giữ hành động đóng cửa nhưng biến lờ
 ::: {.column width="44%"}
 ### Human evaluation (đánh giá bởi con người)
 
-- Adequacy-Fluency (đúng nghĩa, trôi chảy).
-- Multidimensional Quality Metrics (MQM — bộ tiêu chí chất lượng đa chiều), LQM.
+- **Truyền thống:** Chấm điểm tổng quát (*Adequacy – Fluency*).
+- **Phân loại lỗi đa chiều:** Xác định vị trí, loại lỗi và mức độ nghiêm trọng (**MQM, LQM**).
 
-**Meta-evaluation:** đối chiếu metric (thước đo tự động) với đánh giá con người.
+**Meta-evaluation:** Dùng đánh giá có cấu trúc của con người làm chuẩn đối chiếu để kiểm tra độ tin cậy của metric tự động.
 :::
 ::::
 
 ::: {.notes}
-Các metric tự động có cơ chế khác nhau: so khớp chuỗi, biểu diễn ngữ cảnh, mô hình học từ đánh giá con người hoặc LLM chấm theo rubric. Reference-free là cách phân loại theo đầu vào, không phải một họ kiến trúc tách biệt hoàn toàn với neural metric. MQM và LQM thuộc hướng đánh giá lỗi có cấu trúc, có thể ghi vị trí, loại lỗi và mức độ nghiêm trọng. Nhóm muốn biết metric tự động có phản ánh những khác biệt mà người đánh giá phát hiện hay không. Đây là meta-evaluation, không phải chỉ xếp hạng các translator.
+Nhóm metric tự động rất nhanh và phổ biến nhưng chủ yếu trả về một điểm số tổng hợp (trừ xCOMET có chỉ ra span lỗi). Ngược lại, đánh giá đa chiều của con người (MQM, LQM) bóc tách bản dịch theo từng vùng lỗi, loại lỗi và mức độ nghiêm trọng. Sự kết hợp giữa việc xây dựng chuẩn đánh giá con người và đối chiếu với metric tự động gọi là meta-evaluation.
 
-Trong các khung đánh giá lỗi của con người, vì sao nhóm chọn LQM?
 :::
 
-## 04. MQM $\to$ LQM: vì sao chọn LQM? {.panel-slide}
+## 03. Thách thức đặc thù của tiếng Việt {.panel-slide}
+
+Bản dịch **đúng nghĩa từ vựng** chưa chắc đã **phù hợp trong tiếng Việt** 
 
 :::: {.columns}
 ::: {.column width="50%"}
-### MQM
+### 1. Xưng hô & Vai vế xã hội
+*Source:* "I'll call you later." *(Con nói với mẹ)*
 
-. . .
-
-- Taxonomy (hệ thống phân loại lỗi) phân cấp, linh hoạt
-- Đánh giá loại lỗi và Severity (mức độ nghiêm trọng)
-- Có thể mở rộng theo nhiệm vụ
+- **Bản dịch:** *"Tôi gọi bạn sau."*
+- Giữ đúng hành động, nhưng **lệch vai vế giao tiếp**.
 :::
-
 ::: {.column width="50%"}
-### LQM
+### 2. Từ chỉ loại & Dấu thanh
+*Source:* "He bought three books." / "Research"
 
-. . .
-
-- Kế thừa kiến trúc MQM
-- Tổ chức lỗi theo cấp độ ngôn ngữ
-- Phân biệt lỗi xưng hô, vai vế với lỗi làm thay đổi ý định giao tiếp.
+- **Loại từ:** *"Ba **con** sách"* (thiếu/sai từ chỉ loại).
+- **Dấu thanh:** *"**Nghiêng** cứu"* (lỗi chính tả làm đổi nghĩa).
 :::
 ::::
 
-**Lý do chọn:** phân tích lỗi theo cấp độ ngôn ngữ, đặc biệt là xưng hô, ngữ nghĩa và ý định giao tiếp.
+:::{.callout-important}
+**Câu hỏi đặt ra:** Các khung đánh giá ngôn ngữ học hiện có (như LQM) có bao phủ và phân loại nhất quán những hiện tượng đặc thù này của tiếng Việt hay không?
 
 ::: {.notes}
-MQM là framework chung cho đánh giá chất lượng dịch, không chỉ dành cho ngôn ngữ chuẩn. LQM kế thừa cấu trúc cây và severity, đồng thời tổ chức lại các nhánh theo động cơ ngôn ngữ học. 
-Ví dụ, một bản dịch xưng hô không phù hợp có thể cần phân biệt sai đối tượng tham chiếu với sai vai vế xã hội. LQM tạo cơ sở để nhóm xây dựng các phân biệt này một cách có hệ thống. Nhóm lựa chọn LQM vì cấu trúc phân loại theo cấp độ ngôn ngữ hỗ trợ phân tích riêng các lỗi xưng hô, ngữ nghĩa, ngữ dụng và ngữ pháp trong tiếng Việt.
-
-Sáu nhóm của LQM giúp nhận diện những hiện tượng nào?
+Từ cái nhìn tổng quát về 2 hướng đánh giá ở slide trước, thu hẹp bối cảnh dịch thuật Anh-Viêt. Chỉ ra tiếng Việt là ngôn ngữ đơn lập, không biến đổi hình thí theo thì hay số, nhưng lại phụ thuộc chặt chẽ vào hệ thống đại từ xưng hô theo vai vế xã hội, từ chỉ loại và dấu thanh làm đổi nghĩa. Từ những đặc điểm thực tế này, nhóm đặt câu hỏi mở về khả năng áp dụng của khung đánh giá ngôn ngữ học LQM cho tiếng Việt cũng như độ nhạy của các metric tự động hiện nay đối với các hiện tượng trên.
 :::
 
-## 05. LQM: sáu cấp độ ngôn ngữ {.panel-slide}
+:::
+
+## 04. MQM: Kiến trúc đánh giá lỗi đa chiều {.panel-slide}
+
+**Multidimensional Quality Metrics** (Lommel et al., 2014) là framework chuẩn để thiết kế đánh giá chất lượng dịch.
+
+:::: {.columns}
+::: {.column width="52%"}
+### Bản chất cấu trúc
+
+- **Cây phân cấp (Taxonomy):** Tổ chức lỗi từ tổng quát đến chi tiết, dễ mở rộng và giảm chồng chéo.
+- **Ma trận 2 chiều:** Đánh giá độc lập **(Loại lỗi $\times$ Mức nghiêm trọng)** thay vì gán điểm cứng.
+:::
+::: {.column width="48%"}
+### Quy trình vận hành
+
+1. Xác định vùng lỗi trên bản dịch (*span*).
+2. Phân loại nhánh lỗi trên cây.
+3. Gán mức nghiêm trọng (*Minor / Major / Critical*) và quy đổi điểm phạt.
+:::
+::::
+
+::: {.notes}
+MQM không phải là một danh sách lỗi cố định mà là một hệ quy tắc giúp xây dựng bộ tiêu chí đánh giá. Điểm cốt lõi của MQM nằm ở hai thiết kế: thứ nhất là cấu trúc cây phân cấp giúp tách bạch các nhóm lỗi và cho phép tùy biến nhánh theo từng dự án; thứ hai là tách rời bản chất lỗi khỏi mức độ nghiêm trọng (cùng một lỗi ngữ pháp nhưng có thể chỉ là Minor nếu không ảnh hưởng nghĩa, hoặc Major/Critical nếu làm sai lệch hoàn toàn thông điệp). Tuy nhiên, nhánh ngôn ngữ học của MQM gốc còn sơ sài và thiên về quy trình bản địa hóa công nghiệp.
+:::
+
+## 05. LQM: Tái cấu trúc MQM theo cấp độ ngôn ngữ {.panel-slide}
+
+**LQM** (Magdy et al., 2026) kế thừa kiến trúc cây của MQM và tổ chức lại thành **6 bình diện ngôn ngữ học**:
 
 :::: {.table}
 
@@ -131,53 +121,43 @@ Sáu nhóm của LQM giúp nhận diện những hiện tượng nào?
 |Orthography (chính tả) | Đúng chính tả? | *Nghiêng cứu* thay vì *Nghiên cứu* |
 |Graphetics (biểu diễn ký tự) | Đúng mã hóa? | Ký tự hỏng |
 
-:::
-
-Kết quả gán nhãn: vị trí lỗi + loại lỗi + mức độ nghiêm trọng.
+::::
 
 ::: {.notes}
-Sáu nhóm là khung khảo sát ban đầu. LQM hỗ trợ mức lightweight và diagnostic; độ chi tiết cần cân bằng giữa giá trị phân tích và khả năng gán nhãn nhất quán. Các ví dụ trên slide đã được diễn giải cho bối cảnh tiếng Việt, không phải danh sách nguyên văn node gốc. Một lỗi có thể tác động nhiều cấp độ nhưng nhóm cần quy tắc chọn nhãn chính để tránh cộng điểm nhiều lần. Ví dụ, sai dấu thanh gây đổi nghĩa có thể ghi Orthography nếu nguyên nhân hình thức rõ, với severity phản ánh hậu quả đổi nghĩa. Nguồn: LQM paper, mục 4; lqm-vi-taxonomy-pruning.md.
-
-Kết quả nghiên cứu gốc cung cấp cơ sở nào cho hướng phát triển tiếng Việt?
+Thay vì chia theo quy trình công nghiệp như MQM (có cả lỗi định dạng giao diện UI), LQM sắp xếp lại cây lỗi dựa trên các tầng cấu trúc của ngôn ngữ học từ thấp lên cao: từ hiển thị ký tự, chính tả, cấu trúc từ-câu đến ngữ nghĩa, ngữ dụng và ngôn ngữ học xã hội. Cách phân tầng này giúp giải quyết các lỗi tinh tế trong dịch thuật, chẳng hạn phân biệt lỗi sai đối tượng tham chiếu (Semantics) với lỗi dùng sai đại từ theo vai vế giao tiếp (Sociolinguistics).
 :::
 
-## 06. Nghiên cứu gốc và cơ sở phát triển
+## 06. Khoảng trống nghiên cứu & Động lực đề tài {.panel-slide}
 
 :::: {.columns}
 ::: {.column width="50%"}
-### Kết quả trên tiếng Ả Rập
+### Thực nghiệm trên tiếng Ả Rập
 
-| Chỉ số | Giá trị |
+| Tiêu chí đo lường | Kết quả |
 |---|---:|
-| Pearson: spBLEU-LQM | 0,289 |
-| Spearman | 0,322 |
-| F1 span (vùng lỗi) chồng lấn | 0,821 |
-| F1 nhãn chi tiết | 0,484 |
-
-
+| **IAA (Đồng thuận giữa các annotator)** | |
+| — Khớp nhóm lớn (6 bình diện) | **F1 = 0,662** |
+| — Khớp nhãn chi tiết (36 nhãn) | **F1 = 0,484** |
+| — Khớp toàn diện (Span + Nhãn + Severity) | **F1 = 0,388** |
+| **Tương quan metric tự động** | |
+| — Xếp hạng `spBLEU` vs. điểm LQM | **$\rho$ = 0,322** |
 :::
+::: {.column width="48%"}
 
-::: {.column width="50%"}
+### Khoảng trống cần giải quyết
 
-### Hai phát hiện chính:
-
-- Người đánh giá dễ thống nhất vị trí lỗi hơn loại lỗi chi tiết.
-- Điểm spBLEU có tương quan thấp với điểm LQM.
-
-### Định hướng của nhóm:
-
-- Tinh giản bộ tiêu chí cho dữ liệu tiếng Việt.
-- Khảo sát thêm các metric đánh giá dịch máy.
+- **Quá tải nhãn chi tiết:** IAA giảm mạnh từ **0,662 $\to$ 0,388** khi annotator phải chọn nhãn chi tiết và mức nghiêm trọng.
+- **Chưa đặc tả cho Anh–Việt:** Bài gốc thực nghiệm trên tiếng Ả Rập; chưa có quy tắc riêng cho hệ xưng hô, từ chỉ loại, dấu thanh tiếng Việt.
+- **Mới chỉ đối chiếu `spBLEU`:** Tương quan yếu ($\rho = 0,322$); chưa khảo sát neural metric (COMET, xCOMET) và LLM-judge trên Anh–Việt.
 :::
-
 ::::
 
-*Magdy et al. (2026), §6.3-6.4.*
+:::{.callout-note}
+**Định hướng của nhóm:** Khảo sát, tinh giản và đặc tả lại hệ thống nhãn LQM cho tiếng Việt (**LQM-VI**) thông qua đánh giá thử nghiệm, sau đó dùng chuẩn này kiểm chứng các metric tự động.
+:::
 
 ::: {.notes}
-Theo ghi chú seminar, nghiên cứu gốc sử dụng 3.850 cặp câu và nhiều biến thể tiếng Ả Rập. F1 vùng lỗi chồng lấn cao hơn F1 nhãn chi tiết, cho thấy cần phân biệt khả năng phát hiện vị trí lỗi với khả năng thống nhất loại lỗi. Kết quả tương quan với spBLEU tạo cơ sở để nhóm mở rộng khảo sát sang các metric hiện đại như BERTScore, COMET và LLM judge. Nhóm đề xuất khảo sát thêm các metric hiện đại và xây dựng bộ nhãn vừa đủ chi tiết cho tiếng Việt.
-
-Từ hai phát hiện này, nhóm xác định phạm vi và hướng nghiên cứu.
+Số liệu thực nghiệm từ bài báo LQM gốc của Magdy et al. (2026) cung cấp hai bằng chứng trực tiếp cho thiết kế của nhóm. Thứ nhất, xét về độ đồng thuận giữa các annotator (IAA), người chấm thống nhất khá tốt ở 6 nhóm bình diện lớn (F1 = 0,662), nhưng độ đồng thuận giảm mạnh xuống 0,484 khi phải chọn nhãn chi tiết trong hơn 30 nhãn lá, và chỉ còn 0,388 khi yêu cầu khớp đồng thời cả span, nhãn chi tiết và severity. Điều này cho thấy việc giữ nguyên cây nhãn quá chi tiết dễ gây nhầm lẫn, đòi hỏi nhóm phải rà soát, tinh giản và làm rõ ranh giới nhãn cho tiếng Việt thông qua quá trình khảo sát và đánh giá thử nghiệm (pilot) trước khi chốt bộ tiêu chí chính thức. Thứ hai, bài gốc tập trung thực nghiệm trên tiếng Ả Rập và mới chỉ đối chiếu LQM với spBLEU (tương quan Spearman đạt 0,322); điều này mở ra cơ hội để nhóm kiểm chứng trực tiếp các neural metric và LLM-as-a-judge trên dữ liệu Anh–Việt.
 :::
 
 ## 07. Định hướng và phạm vi nghiên cứu {.rq-slide}
