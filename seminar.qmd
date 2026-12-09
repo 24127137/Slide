@@ -4,7 +4,7 @@ lang: vi
 ---
 ## 01. LQM cho đánh giá dịch máy Anh-Việt {data-footer="false" .lqm-cover}
 
-### Chọn lọc tiêu chí để phù hợp dữ liệu Anh-Việt
+### Hiệu chỉnh bộ tiêu chí LQM và khảo sát các phương pháp đánh giá dịch máy dữ liệu Anh-Việt
 
 ::: {.eyebrow}
 Research proposal - Seminar
@@ -63,10 +63,10 @@ Ví dụ minh họa, Bản B giữ hành động đóng cửa nhưng biến lờ
 ::: {.column width="44%"}
 ### Human evaluation
 
-- Truyền thống: Adequacy-Fluency
+- Truyền thống: Adequacy-Fluency, đánh giá độ đúng nội dung và độ trôi chảy của bản dịch.
 - Phân loại lỗi đa chiều: MQM, LQM
 
-**Meta-evaluation:** đối chiếu hai hướng.
+**Meta-evaluation:** kiểm tra mức độ phù hợp của điểm đánh giá tự động với đánh giá của con người
 :::
 ::::
 
@@ -95,13 +95,11 @@ Các metric tự động có cơ chế khác nhau: so khớp chuỗi, biểu di�
 :::
 ::::
 
-**Lý do chọn:** phù hợp mục tiêu phân tích lỗi đặc thù tiếng Việt.
+**Lý do chọn:** phân tích lỗi theo từng cấp độ ngôn ngữ, đặc biệt là xưng hô, ngữ nghĩa và ý định giao tiếp.
 
 ::: {.notes}
 MQM là framework chung cho đánh giá chất lượng dịch, không chỉ dành cho ngôn ngữ chuẩn. LQM kế thừa cấu trúc cây và severity, đồng thời tổ chức lại các nhánh theo động cơ ngôn ngữ học. 
-Ví dụ, một bản dịch xưng hô không phù hợp có thể cần phân biệt sai đối tượng tham chiếu với sai vai vế xã hội. LQM tạo cơ sở để nhóm xây dựng các phân biệt này một cách có hệ thống. Lựa chọn LQM là lựa chọn khung thiết kế phù hợp với câu hỏi nghiên cứu, không phải khẳng định LQM tốt hơn MQM trong mọi trường hợp. Nguồn: Lommel & Uszkoreit (2014), Magdy et al. (2026).
-
-
+Ví dụ, một bản dịch xưng hô không phù hợp có thể cần phân biệt sai đối tượng tham chiếu với sai vai vế xã hội. LQM tạo cơ sở để nhóm xây dựng các phân biệt này một cách có hệ thống. Nhóm lựa chọn LQM vì cấu trúc phân loại theo cấp độ ngôn ngữ hỗ trợ phân tích riêng các lỗi xưng hô, ngữ nghĩa, ngữ dụng và ngữ pháp trong tiếng Việt.
 :::
 
 ## 05. LQM: sáu cấp độ ngôn ngữ {.panel-slide}
@@ -119,7 +117,7 @@ Ví dụ, một bản dịch xưng hô không phù hợp có thể cần phân b
 
 :::
 
-Đầu ra annotation: **span + loại lỗi + severity**.
+Kết quả gán nhãn: vị trí lỗi + loại lỗi + mức độ nghiêm trọng.
 
 ::: {.notes}
 Sáu nhóm là khung khảo sát ban đầu. LQM hỗ trợ mức lightweight và diagnostic; độ chi tiết cần cân bằng giữa giá trị phân tích và khả năng gán nhãn nhất quán. Các ví dụ trên slide đã được diễn giải cho bối cảnh tiếng Việt, không phải danh sách nguyên văn node gốc. Một lỗi có thể tác động nhiều cấp độ nhưng nhóm cần quy tắc chọn nhãn chính để tránh cộng điểm nhiều lần. Ví dụ, sai dấu thanh gây đổi nghĩa có thể ghi Orthography nếu nguyên nhân hình thức rõ, kèm tag hậu quả đổi nghĩa. Nguồn: LQM paper, mục 4; đặc tả annotation LQM-VI.
@@ -143,41 +141,38 @@ Sáu nhóm là khung khảo sát ban đầu. LQM hỗ trợ mức lightweight v�
 
 ::: {.column width="50%"}
 
-### Vấn đề 
+### Hai phát hiện chính:
 
-- Metric bề mặt và human khác biệt
-- Nhãn chi tiết khó đồng thuận
-- Phạm vi ngôn ngữ, domain hạn chế
+- Người đánh giá dễ thống nhất vị trí lỗi hơn loại lỗi chi tiết.
+- Điểm spBLEU có tương quan thấp với điểm LQM.
+
+### Định hướng của nhóm:
+
+- Tinh giản bộ tiêu chí cho dữ liệu tiếng Việt.
+- Khảo sát thêm các metric đánh giá dịch máy.
 :::
-Người đánh giá có thể tương đối thống nhất về vị trí lỗi nhưng khó thống nhất về loại lỗi chi tiết.
 
-Điều này tạo động lực để nhóm nghiên cứu bộ tiêu chí tinh gọn cho tiếng Việt.
-
-Tương quan thấp giữa spBLEU và LQM tạo động lực khảo sát thêm metric.
 ::::
 
 *Magdy et al. (2026), §6.3-6.4.*
 
 ::: {.notes}
-Theo ghi chú seminar, nghiên cứu gốc sử dụng 3.850 cặp câu và nhiều biến thể tiếng Ả Rập. F1 vùng lỗi chồng lấn cao hơn F1 nhãn chi tiết, cho thấy cần phân biệt khả năng phát hiện vị trí lỗi với khả năng thống nhất loại lỗi. Tương quan với spBLEU tương đối thấp, nhưng không thể suy rộng rằng mọi metric tự động đều kém, vì ghi chú cho biết nghiên cứu gốc chỉ đối chiếu spBLEU. Các số liệu được lấy từ ghi chú seminar và cần đối chiếu paper trước khi trình bày chính thức. Nhóm đề xuất khảo sát thêm các metric hiện đại và xây dựng bộ nhãn vừa đủ chi tiết cho tiếng Việt.
+Theo ghi chú seminar, nghiên cứu gốc sử dụng 3.850 cặp câu và nhiều biến thể tiếng Ả Rập. F1 vùng lỗi chồng lấn cao hơn F1 nhãn chi tiết, cho thấy cần phân biệt khả năng phát hiện vị trí lỗi với khả năng thống nhất loại lỗi. Kết quả tương quan với spBLEU tạo cơ sở để nhóm mở rộng khảo sát sang các metric hiện đại như BERTScore, COMET và LLM judge. Nhóm đề xuất khảo sát thêm các metric hiện đại và xây dựng bộ nhãn vừa đủ chi tiết cho tiếng Việt.
 :::
 
-## 07. Khoảng trống và phạm vi nghiên cứu
+## 07. Định hướng và phạm vi nghiên cứu.
 
-### Từ LQM đến tiếng Việt
-
-- Xưng hô phụ thuộc quan hệ xã hội
-- Hư từ, thời-thể, từ chỉ loại
-- Dấu thanh và biến thể vùng miền
-
+### Định hướng
+- Chọn lọc tiêu chí phù hợp với đặc điểm tiếng Việt.
+- Kiểm tra khả năng sử dụng bộ tiêu chí của người đánh giá.
+- Khảo sát các lỗi mà metric tự động chưa phản ánh tốt.
 ### Phạm vi
-
-Anh $\to$ Việt hiện đại; câu/lượt hội thoại; không fine-tune.
-
-**Trọng tâm:** đánh giá metric, không tối ưu translator.
+- Dịch máy Anh-Việt.
+- Văn bản cấp câu và lượt hội thoại.
+- Không huấn luyện hoặc cải tiến mô hình dịch.
 
 ::: {.notes}
-Khoảng trống mà nhóm muốn khảo sát là khả năng áp dụng và hiệu chỉnh bộ tiêu chí cho những đặc điểm tiếng Việt, cùng các điểm mù của metric tự động. Chưa khẳng định chưa từng có nghiên cứu tương tự hoặc LQM chưa từng được áp dụng cho tiếng Việt; đây là nội dung literature review cần xác minh. Nhóm chấp nhận biến thể vùng miền hợp lệ, không bắt buộc một phương ngữ đích khi đề bài không quy định. Không đánh giá OCR, lời nói, thơ hoặc dịch thuật pháp lý chuyên nghiệp. Giả thuyết là metric bề mặt có thể phạt paraphrase hợp lệ và thiếu context có thể hạn chế việc nhận diện lỗi giao tiếp.
+Khoảng trống mà nhóm muốn khảo sát là khả năng áp dụng và hiệu chỉnh bộ tiêu chí cho những đặc điểm tiếng Việt, cùng các điểm mù của metric tự động. Nhóm tập trung vào việc xây dựng bộ tiêu chí phù hợp với dữ liệu Anh–Việt và khảo sát khả năng đánh giá các hiện tượng ngôn ngữ tiếng Việt của những metric hiện có. Nhóm chấp nhận biến thể vùng miền hợp lệ, không bắt buộc một phương ngữ đích khi đề bài không quy định. Không đánh giá OCR, lời nói, thơ hoặc dịch thuật pháp lý chuyên nghiệp. Giả thuyết là metric bề mặt có thể phạt paraphrase hợp lệ và thiếu context có thể hạn chế việc nhận diện lỗi giao tiếp.
 :::
 
 ## 08. Câu hỏi nghiên cứu (RQ) {.rq-slide}
@@ -233,7 +228,7 @@ Thu thập nguồn tiếng Anh, tạo reference độc lập và sinh nhiều b�
 Pilot riêng: 100 output.
 
 ::: {.notes}
-Thiết kế chốt 240 natural và 80 challenge source độc lập. Context extension tái sử dụng 80 source hội thoại/kể chuyện, nên không tăng số source độc lập. Pilot gồm 24 natural và 10 challenge source, tạo 100 output. Nguồn dự kiến: Wikinews, Wikibooks, Pratham Books và Federal Register. Không dùng PhoMT/MTet làm test chính vì nguy cơ trùng dữ liệu huấn luyện EnViT5; vẫn không thể loại trừ toàn bộ pretraining contamination. Natural được lấy theo quota độ dài 1-80 từ tiếng Anh, seed 42, tối đa hai target/document. Giấy phép, nguồn truy cập và quota là các điều kiện kiểm soát dữ liệu của thiết kế.
+Thiết kế chốt 240 natural và 80 challenge source độc lập. Context extension tái sử dụng 80 source hội thoại/kể chuyện, nên không tăng số source độc lập. Pilot gồm 24 natural và 10 challenge source, tạo 100 output. Nguồn dự kiến: Wikinews, Wikibooks, Pratham Books và Federal Register. Không dùng PhoMT/MTet làm test chính vì nguy cơ trùng dữ liệu huấn luyện EnViT5; Nhóm lựa chọn nguồn dữ liệu riêng để giảm nguy cơ trùng lặp với dữ liệu huấn luyện của các mô hình dịch.  Natural được lấy theo quota độ dài 1-80 từ tiếng Anh, seed 42, tối đa hai target/document. Giấy phép, nguồn truy cập và quota là các điều kiện kiểm soát dữ liệu của thiết kế.
 :::
 
 ## 11. Model dịch và ngữ cảnh {.panel-slide}
@@ -260,7 +255,7 @@ Context: lượt trước/sau, người nói/nghe, quan hệ.
 So sánh S0-S1 trên cùng source.
 
 ::: {.notes}
-Ba model đại diện cho seq2seq chuyên Anh-Việt, seq2seq đa ngôn ngữ và LLM. Dùng nhiều model để đa dạng hóa biểu hiện lỗi, không bảo đảm loại bỏ mọi bias. S0 không nhận context; S1 chỉ triển khai cho Qwen, giữ cùng checkpoint và decoding. Context tối đa hai câu/lượt trước và sau, tổng không quá 160 từ, quan hệ xã hội phải có bằng chứng. Người chấm được cung cấp context chuẩn cho mẫu phụ thuộc context kể cả khi model dịch S0 không có context. Vì vậy cần báo riêng hai tầng và không diễn giải mọi chênh lệch metric-human là yếu kém của metric.
+Ba model đại diện cho seq2seq chuyên Anh-Việt, seq2seq đa ngôn ngữ và LLM. Sử dụng ba mô hình thuộc các hướng tiếp cận khác nhau để thu thập những dạng lỗi dịch đa dạng. S0 không nhận context; S1 chỉ triển khai cho Qwen, giữ cùng checkpoint và decoding. Context tối đa hai câu/lượt trước và sau, tổng không quá 160 từ, quan hệ xã hội phải có bằng chứng. Người chấm được cung cấp context chuẩn cho mẫu phụ thuộc context kể cả khi model dịch S0 không có context. Vì vậy cần báo riêng hai tầng và không diễn giải mọi chênh lệch metric-human là yếu kém của metric.
 :::
 
 ## 12. Challenge set: kiểm tra điểm mù {.panel-slide}
@@ -284,7 +279,7 @@ B. Công ty tăng giá.
 :::
 ::::
 
-Đo khả năng phân biệt lỗi, không chỉ độ giống reference.
+Kiểm tra metric có phân biệt được bản dịch đúng, sai và mức độ nghiêm trọng của lỗi hay không.
 
 ::: {.notes}
 Phân bổ challenge: Semantics 20, Morphosyntax 20, Pragmatics 15, Sociolinguistics 15, Orthography 10; Graphetics vẫn được ghi nhận trên natural. Mỗi source có hai biến thể do nhóm tạo và xác nhận, reference riêng không sao chép làm biến thể đúng. Cặp đúng-sai đo độ nhạy; paraphrase đo độ ổn định giữa hai bản hợp lệ, không ép một bản thắng; cặp nhẹ-nặng đo khả năng xếp theo mức ảnh hưởng. Hai người kiểm tra độc lập và người thứ ba xử lý bất đồng. Sau annotation, báo cặp không đạt quan hệ kỳ vọng, không thay theo điểm metric. Không dùng lỗi nhân tạo để ước lượng tần suất lỗi tự nhiên.
@@ -293,8 +288,8 @@ Phân bổ challenge: Semantics 20, Morphosyntax 20, Pragmatics 15, Sociolinguis
 ## 13. Hiệu chỉnh taxonomy LQM-VI
 
 :::: {.columns}
-::: {.column width="50%"}
-### LQM-VI - 23 nhãn chính
+::: {.column width="42%"}
+### 23 nhãn chính — v0.1
 
 | Nhóm | Số nhãn |
 |---|---:|
@@ -302,20 +297,23 @@ Phân bổ challenge: Semantics 20, Morphosyntax 20, Pragmatics 15, Sociolinguis
 | SEM / MOR | 10 / 2 |
 | ORT / GRA | 3 / 1 |
 :::
-::: {.column width="50%"}
-### Nguyên tắc lựa chọn
+::: {.column width="58%"}
+### Ví dụ lựa chọn
 
-- Giữ, điều chỉnh, gộp
-- Áp dụng có điều kiện
-- Bổ sung đặc thù tiếng Việt
-- Loại khi có bằng chứng
+| Quyết định | Ánh xạ |
+|---|---|
+| Giữ | Omission → SEM07 |
+| Gộp | Over/Undertranslation, Polysemy → SEM01 |
+| Điều chỉnh | Nominal Features → MOR02 / SEM05 |
+| Bổ sung, làm rõ | Xưng hô → SOC01 |
 :::
 ::::
 
-**23 nhãn đã chốt**, kèm OTHER và UNCERTAIN.
+
+23 nhãn chính được tổ chức theo sáu nhóm; OTHER và UNCERTAIN hỗ trợ ghi nhận các trường hợp đặc biệt.
 
 ::: {.notes}
-Nhóm đã chốt bộ 23 nhãn chính theo phạm vi dữ liệu Anh-Việt. Bộ nhãn gồm SOC01 xưng hô, SEM02 quan hệ nghĩa, SEM05 số liệu, MOR01 cấu trúc và MOR02 loại từ/hư từ/thời-thể. Gộp các lỗi gần nhau nhưng giữ tag phụ để phân tích. Dialect, code switching, glossary và format chỉ áp dụng khi đủ căn cứ. Không loại tiêu chí chỉ vì ít gặp. Mục tiêu là Người đánh giá chọn được nhãn phù hợp, không phải thường xuyên sử dụng OTHER hoặc phân vân giữa nhiều nhãn.; không khẳng định vượt trội LQM gốc khi chưa có đối chứng.
+Nhóm xây dựng bộ 23 nhãn chính bằng cách giữ, gộp, điều chỉnh và bổ sung các tiêu chí từ LQM gốc. Những hiện tượng đặc thù như xưng hô, từ chỉ loại và dấu tiếng Việt được định nghĩa rõ để người đánh giá có thể áp dụng nhất quán. Mục tiêu là Người đánh giá chọn được nhãn phù hợp, không phải thường xuyên sử dụng OTHER hoặc phân vân giữa nhiều nhãn.; không khẳng định vượt trội LQM gốc khi chưa có đối chứng.
 :::
 
 ## 14. Human annotation: người chấm làm gì? {.panel-slide}
@@ -348,22 +346,24 @@ Ví dụ tự dựng: loại từ “con” không phù hợp với sách, nhưn
 
 :::: {.columns}
 ::: {.column width="50%"}
-### Nội bộ
+### Thực nghiệm thí điểm
 
-- Pilot: 3 $\times$ 100 = 300 lượt
-- Test: 2 $\times$ 960 = 1.920 lượt
-- Người thứ ba phân xử bất đồng
+- 3 người $\times$ 100 output = 300 lượt
+- Thời gian trung vị $\leq$ 4 phút
+- Alpha, Jaccard, weighted kappa $\geq$ 0,60
+- Lỗi chưa có nhãn $\leq$ 10%
 :::
 ::: {.column width="50%"}
-### Khảo sát ngoài
+### Đánh giá chính thức
 
-- 60 bản đơn + 60 cặp
-- Câu hỏi ngắn, không học taxonomy
-- Mục tiêu 360 phiếu
+- Khóa taxonomy sau pilot
+- 2 người $\times$ 960 output = 1.920 lượt
+- Người thứ ba phân xử bất đồng
+- Khảo sát ngoài bổ trợ, không học taxonomy
 :::
 ::::
 
-Bộ 23 nhãn cố định; khảo sát chỉ bổ trợ.
+Kết quả pilot là cơ sở chuẩn hóa hướng dẫn gán nhãn và hoàn thiện taxonomy trước thực nghiệm chính thức.
 
 ::: {.notes}
 Pilot kiểm tra độ dễ sử dụng và bao phủ: thời gian trung vị không quá 4 phút/lượt; alpha có lỗi/không lỗi, Jaccard nhóm lỗi và weighted kappa severity tối thiểu 0,60; unmapped tối đa 10%. Đây là các ngưỡng kiểm tra đã thống nhất; không trình bày giá trị đo pilot khi chưa có số liệu. Test chấm độc lập hai lượt trên mỗi output; đo agreement trước phân xử. Người tạo challenge không tham gia hai lượt chấm độc lập mẫu test của mình. Khảo sát ngoài hỏi độ đúng, tự nhiên, phù hợp context hoặc so sánh cặp; mục tiêu ba phiếu/đơn vị, tối đa năm đơn vị/phiên, thử form với sáu người. Không dùng khảo sát thay annotation nội bộ hay làm điều kiện hoàn thành đồ án.
@@ -371,15 +371,16 @@ Pilot kiểm tra độ dễ sử dụng và bao phủ: thời gian trung vị kh
 
 ## 16. RQ1: đánh giá bộ tiêu chí đã chốt
 
-| Vấn đề | Đại lượng |
+| Câu hỏi thống kê | Đại lượng |
 |---|---|
-| Đồng thuận | Alpha, Jaccard, span F1, kappa |
-| Lỗi bỏ sót | Recall, FN |
-| Nhãn chồng lấn | Confusion matrix |
-| Thiếu tiêu chí | Unmapped rate |
-| Tần suất | Lỗi / output áp dụng được |
+| Có thống nhất khi chấm cùng bản dịch? | Alpha, Jaccard, span F1, kappa |
+| Người chấm bỏ sót bao nhiêu lỗi? | Recall, FN |
+| Nhãn nào dễ nhầm? | Confusion matrix |
+| Lỗi nào chưa có nhãn? | Unmapped rate |
+| Lỗi nào thường gặp hoặc ít gặp? | Output có lỗi / output áp dụng được |
 
-**Không có lỗi $\neq$ tiêu chí thừa.**
+**Không có cơ hội: N/A. Có cơ hội nhưng không lỗi: chưa quan sát thấy lỗi.**
+
 
 ::: {.notes}
 So sánh người chấm trên cùng hypothesis_id, không chỉ cùng source. Ghép span một-một theo IoU ≥ 0,5 trước khi đo đồng thuận nhãn. Phân biệt omission là lỗi bản dịch với missed error là lỗi người chấm bỏ sót; FN đối chiếu tập lỗi đã phân xử, vốn không bảo đảm tuyệt đối đầy đủ. Lưu raw sessions, spans, severity, thời gian, confidence, confusion, nhãn thay thế và opportunity. Nếu không có cơ hội xuất hiện thì N/A; nếu có cơ hội nhưng không thấy lỗi thì chỉ kết luận chưa quan sát lỗi. Lỗi hiếm nhưng nghiêm trọng vẫn nên giữ. Test đánh giá phiên bản 23 nhãn đã khóa; không sửa taxonomy theo kết quả test. Tách natural và challenge khi thống kê tần suất.
@@ -417,19 +418,16 @@ P là tổng trọng số lỗi độc lập, L_src là số từ tiếng Anh. �
 
 :::: {.columns}
 ::: {.column width="50%"}
-### Deliverables
-
-- Taxonomy LQM-VI: 23 nhãn đã chốt
-- Dataset và human annotations
-- Đo mức độ thống nhất giữa điểm metric tự động và điểm của con người.
-- Xác định loại lỗi nào thường bị metric bỏ qua hoặc đánh giá không tương xứng.
-:::
-::: {.column width="50%"}
-### Next steps
-
-Thiết kế đã chốt $\to$ thu thập dữ liệu $\to$ annotation $\to$ meta-evaluation.
-
-**Chưa có kết quả thực nghiệm.**
+### Đã hoàn thành
+- Bộ 23 tiêu chí LQM-VI v0.1.
+- Quy tắc và biểu mẫu gán nhãn.
+- Thiết kế thực nghiệm.
+### Giai đoạn tiếp theo
+- Thực nghiệm thí điểm.
+- Hoàn thiện taxonomy v1.0.
+- Thu thập dữ liệu đánh giá.
+- Thực hiện meta-evaluation.
+- Phân tích kết quả theo loại lỗi.
 :::
 ::::
 
