@@ -176,8 +176,8 @@ Số liệu thực nghiệm từ bài báo LQM gốc của Magdy et al. (2026) c
 ::: {.notes}
 - **Phạm vi:** Khóa chặt ở dịch một chiều Anh-Việt hiện đại cấp câu/lượt hội thoại, chấp nhận biến thể vùng miền hợp lệ nếu không có yêu cầu phương ngữ riêng, và không can thiệp huấn luyện lại model dịch.
 - **RQ1:** Kiểm chứng tính khả thi khi hiệu chỉnh LQM sang tiếng Việt qua độ đồng thuận người chấm (IAA), tỷ lệ lỗi chưa bao phủ và ma trận nhầm lẫn nhãn.
-- **RQ2:** Đo tương quan và khả năng xếp hạng bản dịch cùng câu nguồn giữa metric tự động với điểm đánh giá của con người.
-- **RQ3:** Phân tích điểm mù của metric tự động đối với các hiện tượng tiếng Việt (xưng hô, ngữ dụng, loại từ, phủ định) qua dữ liệu tự nhiên và challenge pairs.
+- **RQ2 — Mức độ tương ứng (Tổng quan):** Điểm số và thứ hạng của metric tự động khớp với đánh giá tổng hợp của con người đến đâu?
+- **RQ3 — Độ nhạy theo loại lỗi (Chi tiết):** Những hiện tượng tiếng Việt cụ thể nào (xưng hô, ngữ dụng, loại từ, phủ định) thường bị metric bỏ sót hoặc chấm sai?
 - Ba câu hỏi này sẽ được giải quyết thông qua quy trình thực nghiệm chung ở slide tiếp theo.
 :::
 
