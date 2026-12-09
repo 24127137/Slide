@@ -20,6 +20,7 @@ $presentation-h2-font-size: 1.47em;
 $presentation-h3-font-size: 1.07em;
 /*-- scss:rules --*/
 .reveal { font-family: Arial, "Segoe UI", "Noto Sans", sans-serif; }
+.reveal .callout .callout-content { font-size: 1.1em; }
 .reveal .slides section { text-align: left; }
 .reveal .slide { box-sizing: border-box; padding: 12px 18px 38px; }
 .reveal .slide h2 { margin: 0 0 32px; letter-spacing: -0.02em; }
