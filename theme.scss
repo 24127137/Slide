@@ -1,0 +1,100 @@
+/*-- scss:defaults --*/
+$navy: #1b294a;
+$cyan: #99dff9;
+$ink: #202938;
+$muted: #526178;
+$surface: #f0f8fc;
+$rule: #dce4ec;
+$body-bg: #ffffff;
+$body-color: $ink;
+$link-color: $navy;
+$font-family-sans-serif: Arial, "Segoe UI", "Noto Sans", sans-serif;
+$presentation-heading-font: Arial, "Segoe UI", "Noto Sans", sans-serif;
+$presentation-font-size-root: 30px;
+$presentation-line-height: 1.38;
+$presentation-heading-color: $navy;
+$presentation-heading-font-weight: 700;
+$presentation-heading-line-height: 1.18;
+$presentation-heading-text-transform: none;
+$presentation-h2-font-size: 1.47em;
+$presentation-h3-font-size: 1.07em;
+/*-- scss:rules --*/
+.reveal { font-family: Arial, "Segoe UI", "Noto Sans", sans-serif; }
+.reveal .slides section { text-align: left; }
+.reveal .slide { box-sizing: border-box; padding: 12px 18px 38px; }
+.reveal .slide h2 { margin: 0 0 32px; letter-spacing: -0.02em; }
+.reveal .slide h2::after { content: ""; display: block; width: 84px; height: 6px; background: $cyan; margin-top: 16px; }
+.reveal .slide h3 { margin: 0.65em 0 0.45em; color: $navy; }
+.reveal .slide p { margin: 0.55em 0; }
+.reveal .slide li { margin-bottom: 0.42em; }
+.reveal .slide li::marker { color: $navy; }
+.reveal .slide strong { color: $navy; }
+.reveal .slide .columns { gap: 0; align-items: stretch; margin: 12px 0 20px; }
+.reveal .slide .columns > .column { box-sizing: border-box; padding-right: 22px; min-width: 0; }
+.reveal .slide .columns > .column + .column { padding-right: 0; padding-left: 22px; border-left: 2px solid $rule; }
+.reveal .slide .column > h3:first-child { margin-top: 0; }
+.reveal .slide.panel-slide .columns > .column { background: $surface; padding: 22px 26px; border: 0; border-top: 5px solid $cyan; }
+.reveal .slide.panel-slide .columns > .column + .column { border-left: 10px solid white; }
+.reveal .slide table { width: 100%; font-size: 0.77em; margin: 12px 0; border-collapse: collapse; }
+.reveal .slide table th { background: $navy; color: white; font-weight: 700; padding: 12px 14px; border: 0; }
+.reveal .slide table td { padding: 11px 14px; border-bottom: 1px solid $rule; }
+.reveal .slide table tbody tr:nth-child(even) { background: $surface; }
+.reveal .slide table td strong { color: $navy; }
+.reveal .slide.rq-slide h3 { border-left: 6px solid $cyan; padding-left: 16px; margin-top: 22px; }
+.reveal .slide.rq-slide h3 + p { margin-left: 22px; }
+.reveal .slide.diagram-slide .cell { margin: 50px auto 32px; }
+.reveal .slide.diagram-slide .mermaid { text-align: center; }
+.reveal .slide.closing > p:last-of-type { font-size: 0.58em; color: $muted; }
+.reveal .slide a { text-decoration: underline; text-decoration-color: $cyan; text-underline-offset: 4px; }
+.reveal .footer { color: $muted; font-size: 15px; }
+.reveal .slide-number { background: transparent; color: $navy; font-size: 15px; }
+.reveal .progress { height: 5px; color: $cyan; }
+.reveal .slide .illustration img { display: block; max-width: 100%; max-height: 350px; object-fit: contain; margin: 8px auto; border-radius: 8px; }
+.reveal .slide .illustration figcaption { color: $muted; font-size: 18px; text-align: center; }
+
+.reveal .slides section.slide:not(.lqm-cover) {
+  background-image: linear-gradient($navy,$navy), linear-gradient($cyan,$cyan), radial-gradient(circle, $navy 0 4px, transparent 5px), radial-gradient(circle, $navy 0 4px, transparent 5px), radial-gradient(circle, $navy 0 4px, transparent 5px);
+  background-size: 13px 100%, 13px 100px, 12px 12px, 12px 12px, 12px 12px;
+  background-position: right top, right bottom, right 27px top 4px, right 44px top 4px, right 61px top 4px;
+  background-repeat: no-repeat;
+}
+
+.reveal .slides section.lqm-cover {
+  box-sizing: border-box;
+  padding: 110px 360px 60px 52px;
+  min-height: 650px;
+  background: linear-gradient($navy,$navy) left bottom / 100% 13px no-repeat,
+              linear-gradient($cyan,$cyan) 52px 73px / 92px 8px no-repeat;
+}
+.reveal .slides section.lqm-cover > h2 {
+  background: transparent; color: $navy; border: 0; border-radius: 0;
+  padding: 0; margin: 0 0 24px; font-size: 58px; line-height: 1.14;
+  width: auto; max-width: 100%;
+}
+.reveal .slides section.lqm-cover > h3 { font-size: 29px; font-weight: 400; color: $muted; }
+.reveal .slides section.lqm-cover .eyebrow { color: $navy; font-size: 19px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 34px; }
+.reveal .slides section.lqm-cover .authors { font-size: 26px; line-height: 1.5; margin-top: 20px; }
+.reveal .slides section.lqm-cover::before {
+  content: "EN - VI"; position: absolute; right: 32px; top: 150px;
+  width: 270px; height: 210px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: $navy; color: white; border-radius: 22px;
+  font-size: 40px; font-weight: 700; border-bottom: 12px solid $cyan;
+  pointer-events: none;
+}
+.reveal .slides section.lqm-cover::after {
+  content: "LQM - 23"; position: absolute; right: 32px; top: 380px;
+  width: 270px; height: 92px; display: flex; align-items: center; justify-content: center;
+  background: $cyan; color: $navy; border-radius: 12px;
+  font-size: 32px; font-weight: 700; pointer-events: none;
+}
+
+.reveal .slides section.end-cover {
+    text-align: center;
+    box-sizing: border-box;
+    padding: 110px 360px 60px 52px;
+    min-height: 650px;
+    background: linear-gradient($navy,$navy) left bottom / 100% 13px no-repeat,
+                linear-gradient($cyan,$cyan) 52px 73px / 92px 8px no-repeat;
+}
+.reveal .slides section.end-cover .eyebrow { color: $navy; font-size: 19px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 34px; }

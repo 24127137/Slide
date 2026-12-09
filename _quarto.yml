@@ -1,0 +1,24 @@
+project:
+  output-dir: output
+
+lang: vi
+
+format:
+  revealjs:
+    theme: theme.scss
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    slide-level: 2
+    transition: none
+    background-transition: none
+    slide-number: c/t
+    controls: false
+    progress: true
+    incremental: false
+    auto-stretch: false
+    embed-resources: true
+    footer: "LQM | Research Seminar"
+    title-slide-attributes:
+      data-background-color: "#ffffff"

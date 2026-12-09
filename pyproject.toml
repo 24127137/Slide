@@ -1,0 +1,17 @@
+[project]
+name = "slide"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Nguyễn Thanh Trúc", email = "nguyenthanhtruc.9a4.28@gmail." }
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+slide = "slide:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
