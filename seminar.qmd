@@ -54,32 +54,29 @@ Nhóm metric tự động rất nhanh và phổ biến nhưng chủ yếu trả 
 
 ## 03. Thách thức đặc thù của tiếng Việt {.panel-slide}
 
-Bản dịch **đúng nghĩa từ vựng** chưa chắc đã **phù hợp trong tiếng Việt** 
+**Đúng nghĩa** chưa chắc **phù hợp ngữ cảnh**.
 
 :::: {.columns}
 ::: {.column width="50%"}
-### 1. Xưng hô & Vai vế xã hội
-*Source:* "I'll call you later." *(Con nói với mẹ)*
+### 1. Xưng hô và vai vế
+*“I’ll call you later.”* — con nói với mẹ.
 
-- **Bản dịch:** *"Tôi gọi bạn sau."*
-- Giữ đúng hành động, nhưng **lệch vai vế giao tiếp**.
+- *“Tôi gọi bạn sau.”* → **lệch vai vế**.
 :::
 ::: {.column width="50%"}
-### 2. Từ chỉ loại & Dấu thanh
-*Source:* "He bought three books." / "Research"
+### 2. Từ chỉ loại và dấu thanh
 
-- **Loại từ:** *"Ba **con** sách"* (thiếu/sai từ chỉ loại).
-- **Dấu thanh:** *"**Nghiêng** cứu"* (lỗi chính tả làm đổi nghĩa).
+- **Từ chỉ loại:** *three books* → *ba **con** sách*.
+- **Dấu thanh:** *to sell* → *bàn* thay vì *bán*.
 :::
 ::::
 
-:::{.callout-important}
-**Câu hỏi đặt ra:** Các khung đánh giá ngôn ngữ học hiện có (như LQM) có bao phủ và phân loại nhất quán những hiện tượng đặc thù này của tiếng Việt hay không?
+::: {.callout-important appearance="simple"}
+**Câu hỏi:** LQM có bao phủ và phân loại nhất quán các lỗi này không?
+:::
 
 ::: {.notes}
 Từ cái nhìn tổng quát về 2 hướng đánh giá ở slide trước, thu hẹp bối cảnh dịch thuật Anh-Viêt. Chỉ ra tiếng Việt là ngôn ngữ đơn lập, không biến đổi hình thí theo thì hay số, nhưng lại phụ thuộc chặt chẽ vào hệ thống đại từ xưng hô theo vai vế xã hội, từ chỉ loại và dấu thanh làm đổi nghĩa. Từ những đặc điểm thực tế này, nhóm đặt câu hỏi mở về khả năng áp dụng của khung đánh giá ngôn ngữ học LQM cho tiếng Việt cũng như độ nhạy của các metric tự động hiện nay đối với các hiện tượng trên.
-:::
-
 :::
 
 ## 04. MQM: Kiến trúc đánh giá lỗi đa chiều {.panel-slide}
