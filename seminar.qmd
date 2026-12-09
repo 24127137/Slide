@@ -422,6 +422,9 @@ P là tổng trọng số lỗi độc lập, L_src là số từ tiếng Anh. �
 - Bộ 23 tiêu chí LQM-VI v0.1.
 - Quy tắc và biểu mẫu gán nhãn.
 - Thiết kế thực nghiệm.
+:::
+
+:::{.column width="50%"}
 ### Giai đoạn tiếp theo
 - Thực nghiệm thí điểm.
 - Hoàn thiện taxonomy v1.0.
