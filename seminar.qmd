@@ -72,11 +72,11 @@ Nhóm metric tự động rất nhanh và phổ biến nhưng chủ yếu trả 
 ::::
 
 ::: {.callout-important appearance="simple"}
-**Câu hỏi:** LQM có bao phủ và phân loại nhất quán các lỗi này không?
+**Câu hỏi:** Các khung đánh giá lỗi đa chiều hiện có có xử lý phù hợp những hiện tượng đặc thù này của tiếng Việt không?
 :::
 
 ::: {.notes}
-Từ cái nhìn tổng quát về 2 hướng đánh giá ở slide trước, thu hẹp bối cảnh dịch thuật Anh-Viêt. Chỉ ra tiếng Việt là ngôn ngữ đơn lập, không biến đổi hình thí theo thì hay số, nhưng lại phụ thuộc chặt chẽ vào hệ thống đại từ xưng hô theo vai vế xã hội, từ chỉ loại và dấu thanh làm đổi nghĩa. Từ những đặc điểm thực tế này, nhóm đặt câu hỏi mở về khả năng áp dụng của khung đánh giá ngôn ngữ học LQM cho tiếng Việt cũng như độ nhạy của các metric tự động hiện nay đối với các hiện tượng trên.
+Sau khi nhìn tổng quan hai hướng đánh giá ở slide trước, slide này thu hẹp vào bối cảnh dịch thuật Anh-Việt để làm tiền đề cho các khung phân tích lỗi ở hai slide tiếp theo. Tiếng Việt là ngôn ngữ đơn lập, không biến đổi hình thái theo thì hay số, nhưng lại phụ thuộc chặt vào hệ thống xưng hô theo vai vế, từ chỉ loại và dấu thanh làm đổi nghĩa. Những ví dụ này cho thấy việc đánh giá dịch máy Anh-Việt đòi hỏi phải bóc tách được bản chất từng loại lỗi ngôn ngữ chứ không thể chỉ dựa vào điểm số tổng quát. Từ đó, nhóm đặt câu hỏi liệu các framework đánh giá lỗi đa chiều hiện có (như MQM và LQM) có xử lý phù hợp các hiện tượng đặc thù này của tiếng Việt hay không.
 :::
 
 ## 04. MQM: Kiến trúc đánh giá lỗi đa chiều {.panel-slide}
