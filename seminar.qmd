@@ -22,7 +22,9 @@ Research proposal - Seminar
 Seminar giới thiệu định hướng nghiên cứu của nhóm, không phải báo cáo kết quả đã hoàn thành. Đối tượng nghiên cứu là phương pháp đánh giá chất lượng dịch máy, cụ thể là khả năng vận dụng LQM cho tiếng Việt và mức độ phù hợp của metric tự động với đánh giá con người. Nhóm không huấn luyện hoặc cải tiến mô hình dịch. Thiết kế thực nghiệm và bộ 23 nhãn LQM-VI đã được chốt. Seminar trình bày phương án triển khai, chưa báo cáo kết quả định lượng.
 :::
 
-## 02. Bối cảnh: dịch đúng chưa chắc dịch phù hợp {.panel-slide}
+## 02. Bối cảnh nghiên cứu {.panel-slide}
+
+Bản dịch đúng chưa chắc là bản dịch phù hợp 
 
 **Source:** Could you close the door, please?
 
@@ -41,6 +43,12 @@ Cùng hành động, khác ý định giao tiếp.
 
 **Điểm chất lượng có phản ánh khác biệt này không?**
 
+. . .
+
+:::{.callout-important}
+
+Đây là vấn đề nhóm muốn khảo sát thông qua LQM và meta-evaluation.
+:::
 ::: {.notes}
 Ví dụ minh họa, Bản B giữ hành động đóng cửa nhưng biến lời nhờ lịch sự thành mệnh lệnh. Khi có đủ ngữ cảnh, khác biệt này có thể được phân loại là lỗi ngữ dụng hoặc sắc thái tùy nguyên nhân. Tiếng Việt còn có hệ thống xưng hô, từ chỉ loại, hư từ và dấu thanh. Các hiện tượng đó thúc đẩy việc đánh giá dựa trên đặc điểm ngôn ngữ, thay vì chỉ kiểm tra bản dịch có giống reference hay không.
 :::
@@ -160,19 +168,20 @@ Sáu nhóm là khung khảo sát ban đầu. LQM hỗ trợ mức lightweight v�
 Theo ghi chú seminar, nghiên cứu gốc sử dụng 3.850 cặp câu và nhiều biến thể tiếng Ả Rập. F1 vùng lỗi chồng lấn cao hơn F1 nhãn chi tiết, cho thấy cần phân biệt khả năng phát hiện vị trí lỗi với khả năng thống nhất loại lỗi. Kết quả tương quan với spBLEU tạo cơ sở để nhóm mở rộng khảo sát sang các metric hiện đại như BERTScore, COMET và LLM judge. Nhóm đề xuất khảo sát thêm các metric hiện đại và xây dựng bộ nhãn vừa đủ chi tiết cho tiếng Việt.
 :::
 
-## 07. Định hướng và phạm vi nghiên cứu.
+## 07. Định hướng và phạm vi nghiên cứu. {.rq-slide}
 
-### Định hướng
+### Định hướng 
 - Chọn lọc tiêu chí phù hợp với đặc điểm tiếng Việt.
 - Kiểm tra khả năng sử dụng bộ tiêu chí của người đánh giá.
 - Khảo sát các lỗi mà metric tự động chưa phản ánh tốt.
+
 ### Phạm vi
 - Dịch máy Anh-Việt.
 - Văn bản cấp câu và lượt hội thoại.
 - Không huấn luyện hoặc cải tiến mô hình dịch.
 
 ::: {.notes}
-Khoảng trống mà nhóm muốn khảo sát là khả năng áp dụng và hiệu chỉnh bộ tiêu chí cho những đặc điểm tiếng Việt, cùng các điểm mù của metric tự động. Nhóm tập trung vào việc xây dựng bộ tiêu chí phù hợp với dữ liệu Anh–Việt và khảo sát khả năng đánh giá các hiện tượng ngôn ngữ tiếng Việt của những metric hiện có. Nhóm chấp nhận biến thể vùng miền hợp lệ, không bắt buộc một phương ngữ đích khi đề bài không quy định. Không đánh giá OCR, lời nói, thơ hoặc dịch thuật pháp lý chuyên nghiệp. Giả thuyết là metric bề mặt có thể phạt paraphrase hợp lệ và thiếu context có thể hạn chế việc nhận diện lỗi giao tiếp.
+Khoảng trống mà nhóm muốn khảo sát là khả năng áp dụng và hiệu chỉnh bộ tiêu chí cho những đặc điểm tiếng Việt, cùng các điểm mù của metric tự động. Nhóm tập trung vào việc xây dựng bộ tiêu chí phù hợp với dữ liệu Anh-Việt và khảo sát khả năng đánh giá các hiện tượng ngôn ngữ tiếng Việt của những metric hiện có. Nhóm chấp nhận biến thể vùng miền hợp lệ, không bắt buộc một phương ngữ đích khi đề bài không quy định. Không đánh giá OCR, lời nói, thơ hoặc dịch thuật pháp lý chuyên nghiệp. Giả thuyết là metric bề mặt có thể phạt paraphrase hợp lệ và thiếu context có thể hạn chế việc nhận diện lỗi giao tiếp.
 :::
 
 ## 08. Câu hỏi nghiên cứu (RQ) {.rq-slide}
@@ -180,8 +189,12 @@ Khoảng trống mà nhóm muốn khảo sát là khả năng áp dụng và hi�
 ### RQ1 — Applicability
 Bộ 23 tiêu chí LQM-VI có độ bao phủ và đồng thuận ra sao?
 
+. . .
+
 ### RQ2 — Alignment
 Metric tự động phù hợp với đánh giá con người đến đâu?
+
+. . .
 
 ### RQ3 — Error sensitivity
 Những hiện tượng tiếng Việt nào chưa được metric phản ánh đầy đủ?
@@ -302,10 +315,10 @@ Phân bổ challenge: Semantics 20, Morphosyntax 20, Pragmatics 15, Sociolinguis
 
 | Quyết định | Ánh xạ |
 |---|---|
-| Giữ | Omission → SEM07 |
-| Gộp | Over/Undertranslation, Polysemy → SEM01 |
-| Điều chỉnh | Nominal Features → MOR02 / SEM05 |
-| Bổ sung, làm rõ | Xưng hô → SOC01 |
+| Giữ | Omission $\to$ SEM07 |
+| Gộp | Over/Undertranslation, Polysemy $\to$ SEM01 |
+| Điều chỉnh | Nominal Features $\to$ MOR02 / SEM05 |
+| Bổ sung, làm rõ | Xưng hô $\to$ SOC01 |
 :::
 ::::
 
@@ -326,6 +339,9 @@ Nhóm xây dựng bộ 23 nhãn chính bằng cách giữ, gộp, điều chỉn
 
 Anh ấy mua ba con sách.
 :::
+
+. . .
+
 ::: {.column width="50%"}
 ### Annotation minh họa
 
@@ -423,6 +439,8 @@ P là tổng trọng số lỗi độc lập, L_src là số từ tiếng Anh. �
 - Quy tắc và biểu mẫu gán nhãn.
 - Thiết kế thực nghiệm.
 :::
+
+. . .
 
 :::{.column width="50%"}
 ### Giai đoạn tiếp theo

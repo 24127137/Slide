@@ -11,8 +11,9 @@ format:
     margin: 0.06
     center: false
     slide-level: 2
-    transition: none
-    background-transition: none
+    transition: fade
+    transition-speed: fast
+    background-transition: fade
     slide-number: c/t
     controls: false
     progress: true
