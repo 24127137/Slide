@@ -155,56 +155,33 @@ Thay vì chia theo quy trình công nghiệp như MQM (có cả lỗi định d�
 Số liệu thực nghiệm từ bài báo LQM gốc của Magdy et al. (2026) cung cấp hai bằng chứng trực tiếp cho thiết kế của nhóm. Thứ nhất, xét về độ đồng thuận giữa các annotator (IAA), người chấm thống nhất khá tốt ở 6 nhóm bình diện lớn (F1 = 0,662), nhưng độ đồng thuận giảm mạnh xuống 0,484 khi phải chọn trong hơn 30 nhãn định sẵn, và chỉ còn 0,388 khi yêu cầu khớp đồng thời cả span, nhãn chi tiết và severity. Điều này cho thấy việc giữ nguyên cây nhãn quá chi tiết dễ gây nhầm lẫn, đòi hỏi nhóm phải rà soát, tinh giản và làm rõ ranh giới nhãn cho tiếng Việt thông qua quá trình khảo sát và đánh giá thử nghiệm (pilot) trước khi chốt bộ tiêu chí chính thức. Thứ hai, bài gốc tập trung thực nghiệm trên tiếng Ả Rập và mới chỉ đối chiếu LQM với spBLEU (tương quan Spearman đạt 0,322); điều này mở ra cơ hội để nhóm kiểm chứng trực tiếp các neural metric và LLM-as-a-judge trên dữ liệu Anh–Việt.
 :::
 
-## 07. Định hướng và phạm vi nghiên cứu {.rq-slide}
+## 07. Phạm vi và câu hỏi nghiên cứu {.rq-slide}
 
 :::: {.columns}
-::: {.column width="40%"}
+::: {.column width="35%"}
 ### Phạm vi
 
 - Dịch máy Anh–Việt ở cấp câu và lượt hội thoại.
 - Không huấn luyện hay cải tiến mô hình dịch.
 :::
-::: {.column width="60%"}
-### Đầu vào
+::: {.column width="65%"}
+### Câu hỏi nghiên cứu (RQ)
 
-- Câu nguồn ($S$), ngữ cảnh nếu có ($C$) và bản dịch máy ($H$) từ nhiều hệ thống.
-
-### Đầu ra
-
-- **Người chấm:** Vị trí, loại lỗi, mức nghiêm trọng (LQM-VI) và điểm phạt.
-- **Metric tự động:** Điểm đánh giá để đối chiếu.
+- **RQ1 — Khả năng áp dụng:** Cần hiệu chỉnh những tiêu chí nào của LQM cho Anh–Việt, và bộ tiêu chí (**LQM-VI**) đạt độ bao phủ, đồng thuận ra sao?
+- **RQ2 — Mức độ tương ứng:** Metric tự động phù hợp với đánh giá đa chiều của con người đến đâu?
+- **RQ3 — Độ nhạy với lỗi:** Metric nhạy đến đâu với từng hiện tượng lỗi đặc thù của tiếng Việt?
 :::
 ::::
 
 ::: {.notes}
-- Nhóm chấp nhận biến thể vùng miền hợp lệ nếu ngữ cảnh không yêu cầu phương ngữ cụ thể.
-- Từ cùng một bộ đầu vào, bài toán tạo ra hai luồng đầu ra song song (đánh giá lỗi của con người và điểm số metric tự động) để phục vụ bước đối chiếu ở các câu hỏi nghiên cứu tiếp theo.
-
-Định hướng đó được cụ thể hóa thành ba câu hỏi nghiên cứu.
+- **Phạm vi:** Khóa chặt ở dịch một chiều Anh-Việt hiện đại cấp câu/lượt hội thoại, chấp nhận biến thể vùng miền hợp lệ nếu không có yêu cầu phương ngữ riêng, và không can thiệp huấn luyện lại model dịch.
+- **RQ1:** Kiểm chứng tính khả thi khi hiệu chỉnh LQM sang tiếng Việt qua độ đồng thuận người chấm (IAA), tỷ lệ lỗi chưa bao phủ và ma trận nhầm lẫn nhãn.
+- **RQ2:** Đo tương quan và khả năng xếp hạng bản dịch cùng câu nguồn giữa metric tự động với điểm đánh giá của con người.
+- **RQ3:** Phân tích điểm mù của metric tự động đối với các hiện tượng tiếng Việt (xưng hô, ngữ dụng, loại từ, phủ định) qua dữ liệu tự nhiên và challenge pairs.
+- Ba câu hỏi này sẽ được giải quyết thông qua quy trình thực nghiệm chung ở slide tiếp theo.
 :::
 
-## 08. Research Questions {.rq-slide}
-
-### RQ1 — Khả năng áp dụng
-Bộ 27 tiêu chí LQM-VI đề xuất có độ bao phủ và đồng thuận ra sao?
-
-. . .
-
-### RQ2 — Mức độ tương ứng
-Metric tự động phù hợp với đánh giá con người đến đâu?
-
-. . .
-
-### RQ3 — Độ nhạy với lỗi
-Metric nhạy đến đâu với từng hiện tượng lỗi tiếng Việt?
-
-::: {.notes}
-RQ1 là trọng tâm đánh giá bộ tiêu chí đã hiệu chỉnh: đo độ đồng thuận, lỗi chưa được bao phủ, nhãn bị nhầm và khả năng áp dụng. RQ2 đo tương quan và khả năng xếp hạng các bản dịch cùng source. RQ3 sử dụng dữ liệu tự nhiên và challenge pairs để phân tích độ nhạy theo loại lỗi, đặc biệt xưng hô, ngữ dụng và cấu trúc. Chuẩn đối chiếu là kết quả gán nhãn của con người sau khi kiểm tra và phân xử bất đồng. Ba câu hỏi liên kết theo trình tự xây dựng công cụ đo, kiểm tra mức tương ứng, rồi giải thích sai khác.
-
-Ba câu hỏi được giải quyết bằng một quy trình thực nghiệm chung.
-:::
-
-## 09. Tổng quan thiết kế thực nghiệm {.illustration}
+## 08. Tổng quan thiết kế thực nghiệm {.illustration}
 
 ![Quy trình nghiên cứu từ chuẩn bị dữ liệu đến meta-evaluation](flow.svg)
 
@@ -218,7 +195,7 @@ Thu thập nguồn tiếng Anh, tạo bản tham chiếu độc lập và sinh n
 Bước đầu tiên là xác định quy mô và thành phần dữ liệu.
 :::
 
-## 10. Dataset (tập dữ liệu): quy mô và lĩnh vực
+## 09. Dataset (tập dữ liệu): quy mô và lĩnh vực
 
 :::: {.columns}
 ::: {.column width="52%"}
@@ -251,7 +228,7 @@ Thiết kế chốt 240 natural và 80 challenge source độc lập. Context ex
 Từ tập nguồn này, nhóm sinh bản dịch bằng ba mô hình.
 :::
 
-## 11. Mô hình dịch và ngữ cảnh {.panel-slide}
+## 10. Mô hình dịch và ngữ cảnh {.panel-slide}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -280,7 +257,7 @@ Ba mô hình đại diện cho seq2seq chuyên Anh-Việt, seq2seq đa ngôn ng�
 Bên cạnh bản dịch tự nhiên, nhóm tạo các cặp thử thách để kiểm tra độ nhạy.
 :::
 
-## 12. Challenge set: kiểm tra độ nhạy {.panel-slide}
+## 11. Challenge set: kiểm tra độ nhạy {.panel-slide}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -309,7 +286,7 @@ Phân bổ challenge: Semantics 20, Morphosyntax 20, Pragmatics 15, Sociolinguis
 Để đối chiếu điểm metric, nhóm cần bộ tiêu chí gán nhãn phù hợp với dữ liệu.
 :::
 
-## 13. Lựa chọn taxonomy {.panel-slide .illustration}
+## 12. Lựa chọn taxonomy {.panel-slide .illustration}
 
 **40 $\to$ 27 tiêu chí đề xuất; giữ nguyên 6 nhóm.**
 
@@ -347,7 +324,7 @@ Tinh giản nhằm giảm độ phức tạp khi chọn nhãn, không giảm kh�
 Vậy cụ thể những tiêu chí nào được giữ và loại?
 :::
 
-## 14. Taxonomy LQM-VI: giữ gì, bỏ gì? {.panel-slide}
+## 13. Taxonomy LQM-VI: giữ gì, bỏ gì? {.panel-slide}
 
 :::: {.columns}
 ::: {.column width="42%"}
@@ -383,7 +360,7 @@ Giữ: SOC01 Register Mismatch; PRA01 MWEs/Proverbs, PRA02 Speech Acts/Illocutio
 Sau khi chọn nhãn, cần thống nhất cách xử lý những lỗi có thể thuộc nhiều nhãn.
 :::
 
-## 15. Human annotation (gán nhãn thủ công) {.panel-slide}
+## 14. Human annotation (gán nhãn thủ công) {.panel-slide}
 
 **Một lỗi độc lập = một nhãn + một severity.**
 
@@ -406,7 +383,7 @@ Quy tắc bổ sung: SEM03 thu hẹp nghĩa, SEM10 thêm thông tin độc lập
 Các quy tắc này được kiểm chứng thông qua pilot và đánh giá con người.
 :::
 
-## 16. RQ1: Pilot và đánh giá con người {.panel-slide}
+## 15. RQ1: Pilot và đánh giá con người {.panel-slide}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -439,7 +416,7 @@ Pilot kiểm tra tập nguồn, nhất là Date/Address và Time/Currency. Alpha
 Kết quả gán nhãn là cơ sở để tính điểm và trả lời RQ2-RQ3.
 :::
 
-## 17. RQ2-RQ3: meta-evaluation
+## 16. RQ2-RQ3: meta-evaluation
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -469,7 +446,7 @@ P là tổng trọng số lỗi độc lập, L_src là số từ tiếng Anh. �
 Từ thiết kế này, nhóm xác định đầu ra và lộ trình triển khai.
 :::
 
-## 18. Kết quả kỳ vọng và hướng triển khai {.panel-slide .closing}
+## 17. Kết quả kỳ vọng và hướng triển khai {.panel-slide .closing}
 
 :::: {.columns}
 ::: {.column width="50%"}
