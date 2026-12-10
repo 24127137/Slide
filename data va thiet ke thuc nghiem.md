@@ -1,6 +1,6 @@
-# 1. Thiết kế và quy mô dữ liệu
+# 1 Thiết kế và quy mô dữ liệu
 
-## 1.1. Phạm vi dữ liệu
+## 1.1 Phạm vi dữ liệu
 
 Nghiên cứu tập trung vào đánh giá dịch máy từ tiếng Anh sang tiếng Việt hiện đại. Đơn vị dữ liệu là một câu hoàn chỉnh hoặc một lượt hội thoại, có thể đi kèm ngữ cảnh của đoạn văn chứa câu đó.
 
@@ -17,7 +17,7 @@ Mỗi mẫu dữ liệu bao gồm các thành phần:
 
 Nghiên cứu sử dụng LQM làm framework nền tảng để xây dựng bộ tiêu chí đánh giá phù hợp với tiếng Việt, không sử dụng nguyên bản LQM như một chuẩn đánh giá tuyệt đối.
 
-## 1.2. Phân chia tập dữ liệu
+## 1.2 Phân chia tập dữ liệu
 
 Dữ liệu được chia thành ba tập, tương ứng với ba mục đích nghiên cứu khác nhau.
 
@@ -29,7 +29,7 @@ Dữ liệu được chia thành ba tập, tương ứng với ba mục đích n
 
 Ba tập sử dụng các câu nguồn riêng biệt và không trùng lặp về văn bản gốc. Kết quả của từng tập được sử dụng đúng với mục đích thiết kế, không gộp chung để đưa ra kết luận tổng thể.
 
-## 1.3. Tập đánh giá thử (Development Set)
+## 1.3 Tập đánh giá thử (Development Set)
 
 **Quy mô:** 10 câu nguồn, tương ứng với 30 bản dịch tự nhiên.
 
@@ -51,7 +51,7 @@ Tập đánh giá thử chỉ chứa các bản dịch tự nhiên mà nhóm ch�
 
 Quy mô 30 bản dịch phục vụ việc thống nhất phương pháp ban đầu, không nhằm chứng minh độ tin cậy thống kê của bộ tiêu chí. Nếu phát hiện những tiêu chí chưa rõ ràng, nhóm bổ sung các ví dụ cần thiết trước khi cố định phương pháp đánh giá.
 
-## 1.4. Tập dữ liệu tự nhiên (Natural Test Set)
+## 1.4 Tập dữ liệu tự nhiên (Natural Test Set)
 
 **Quy mô:** 240 câu nguồn thuộc sáu lĩnh vực, tương ứng với 800 bản dịch cần đánh giá.
 
@@ -59,7 +59,7 @@ Quy mô 30 bản dịch phục vụ việc thống nhất phương pháp ban đ�
 
 Tập dữ liệu tự nhiên gồm hai điều kiện thực nghiệm.
 
-### 1.4.1. Dịch không có ngữ cảnh
+### 1.4.1 Dịch không có ngữ cảnh
 
 Toàn bộ 240 câu nguồn được dịch trong điều kiện mô hình chỉ nhận câu cần dịch, không được cung cấp các câu xung quanh, thông tin người nói, người nghe hoặc bản dịch tham chiếu.
 
@@ -67,7 +67,7 @@ Toàn bộ 240 câu nguồn được dịch trong điều kiện mô hình chỉ
 
 Thiết lập này tạo ra dữ liệu phản ánh cách các hệ thống dịch máy xử lý câu độc lập, đồng thời cung cấp nhiều mức độ chất lượng và nhiều dạng lỗi khác nhau để kiểm chứng các metric.
 
-### 1.4.2. Dịch có ngữ cảnh
+### 1.4.2 Dịch có ngữ cảnh
 
 Sử dụng lại 80 câu thuộc lĩnh vực hội thoại và kể chuyện trong tập 240 câu nguồn. Các câu này được dịch thêm một lần bằng Qwen3-8B với thông tin ngữ cảnh.
 
@@ -91,7 +91,7 @@ Thiết lập này kiểm chứng hai vấn đề:
 
 Khi đánh giá các bản dịch, con người được cung cấp cùng một ngữ cảnh. Những metric không hỗ trợ ngữ cảnh được phân tích riêng về giới hạn thông tin đầu vào.
 
-### 1.4.3. Ý nghĩa của tập dữ liệu tự nhiên
+### 1.4.3 Ý nghĩa của tập dữ liệu tự nhiên
 
 Tập dữ liệu tự nhiên phục vụ các mục tiêu chính của nghiên cứu:
 
@@ -105,13 +105,13 @@ Hạn chế của tập dữ liệu tự nhiên là không kiểm soát được
 
 Đây là cơ sở để xây dựng thêm tập dữ liệu thử thách.
 
-## 1.5. Tập dữ liệu thử thách (Challenge Test Set)
+## 1.5 Tập dữ liệu thử thách (Challenge Test Set)
 
 Tập dữ liệu thử thách được xây dựng nhằm kiểm chứng khả năng đánh giá của các metric đối với từng hiện tượng ngôn ngữ trong điều kiện có kiểm soát.
 
 Khác với dữ liệu tự nhiên, nhóm chủ động xây dựng các cặp bản dịch có sự khác biệt về một hiện tượng ngôn ngữ cụ thể, đồng thời giữ nguyên tối đa những thành phần không liên quan.
 
-### 1.5.1. Lý do xây dựng tập dữ liệu thử thách
+### 1.5.1 Lý do xây dựng tập dữ liệu thử thách
 
 Tập dữ liệu tự nhiên tồn tại ba hạn chế chính.
 
@@ -123,7 +123,7 @@ Tập dữ liệu tự nhiên tồn tại ba hạn chế chính.
 
 Tập dữ liệu thử thách bổ sung bằng chứng có kiểm soát để giải quyết những hạn chế trên.
 
-### 1.5.2. Phân loại dữ liệu thử thách
+### 1.5.2 Phân loại dữ liệu thử thách
 
 Tập dữ liệu thử thách gồm ba loại kiểm thử.
 
@@ -175,7 +175,7 @@ Metric được kỳ vọng đánh giá A tốt hơn B vì lỗi chính tả tro
 
 Tỷ lệ 6 : 1 : 1 phản ánh thứ tự ưu tiên của ba mục tiêu kiểm thử. Đây là định hướng phân bổ ban đầu, không phải tỷ lệ được quy định bởi LQM hoặc được chứng minh tối ưu bằng thống kê.
 
-### 1.5.3. Phương pháp xác định số lượng mẫu
+### 1.5.3 Phương pháp xác định số lượng mẫu
 
 Số lượng mẫu thử thách được xác định sau khi hoàn thiện bộ tiêu chí đánh giá tiếng Việt và khảo sát sự phân bố lỗi trong dữ liệu tự nhiên.
 
@@ -237,7 +237,7 @@ Trong trường hợp nguồn lực không đủ, nhóm thu hẹp phạm vi các
 
 Toàn bộ số lượng mẫu, loại lỗi và kết quả kỳ vọng được thống nhất trước khi xem kết quả của các metric tự động.
 
-### 1.5.4. Kiểm soát chất lượng dữ liệu thử thách
+### 1.5.4 Kiểm soát chất lượng dữ liệu thử thách
 
 Các thành viên kiểm tra chéo trong quá trình xây dựng để đảm bảo:
 
@@ -251,7 +251,7 @@ Không thực hiện lại toàn bộ quá trình đánh giá độc lập sau k
 
 Kết quả trên tập dữ liệu thử thách được báo cáo riêng với dữ liệu tự nhiên và không được sử dụng để suy ra tần suất mắc lỗi thực tế của các mô hình dịch.
 
-## 1.6. Tổng hợp quy mô dữ liệu
+## 1.6 Tổng hợp quy mô dữ liệu
 
 Gọi N là số cặp dữ liệu thử thách được xác định sau khi hoàn thiện bộ tiêu chí đánh giá.
 
@@ -270,9 +270,9 @@ Dữ liệu khảo sát bên ngoài được lựa chọn từ tập dữ liệu
 
 ---
 
-# 2. Phân phối dữ liệu
+# 2 Phân phối dữ liệu
 
-## 2.1. Nguyên tắc phân phối
+## 2.1 Nguyên tắc phân phối
 
 Dữ liệu được phân phối theo bốn chiều:
 
@@ -287,7 +287,7 @@ Các chiều phân phối có thể giao nhau. Một câu thuộc lĩnh vực h�
 
 Việc phân phối dữ liệu phục vụ mục tiêu nghiên cứu có chủ đích, không nhằm tái hiện chính xác tỷ lệ sử dụng dịch máy trong thực tế.
 
-## 2.2. Phân phối theo lĩnh vực
+## 2.2 Phân phối theo lĩnh vực
 
 Tập dữ liệu tự nhiên gồm 240 câu nguồn, được phân bổ đồng đều giữa sáu lĩnh vực.
 
@@ -337,7 +337,7 @@ Tập trung vào nghĩa vụ, điều kiện, mức độ bắt buộc, mức đ
 
 Lĩnh vực này phục vụ việc kiểm tra khả năng bảo toàn nội dung chính xác đồng thời duy trì phong cách giao tiếp phù hợp.
 
-## 2.3. Phân phối theo hiện tượng ngôn ngữ
+## 2.3 Phân phối theo hiện tượng ngôn ngữ
 
 Sáu cấp độ ngôn ngữ học của LQM được sử dụng làm cơ sở ban đầu để xác định những hiện tượng cần bao phủ trong dữ liệu.
 
@@ -360,7 +360,7 @@ Danh sách trên phục vụ thiết kế và lựa chọn dữ liệu, không p
 
 Biểu diễn ký tự không phải trọng tâm của nghiên cứu. Các lỗi thuộc nhóm này vẫn được ghi nhận nếu xuất hiện trong dữ liệu tự nhiên, nhưng không bắt buộc xây dựng tập thử thách riêng.
 
-## 2.4. Phân phối theo độ dài
+## 2.4 Phân phối theo độ dài
 
 Tập 240 câu nguồn tự nhiên được phân phối theo số từ trong câu tiếng Anh.
 
@@ -381,7 +381,7 @@ Bên cạnh độ dài, dữ liệu bao phủ nhiều dạng cấu trúc như c�
 
 Độ dài không được xem là thước đo duy nhất của độ khó. Một câu hội thoại ngắn vẫn có thể khó dịch nếu phụ thuộc nhiều vào ngữ cảnh hoặc quan hệ xã hội.
 
-## 2.5. Phân phối theo ngữ cảnh
+## 2.5 Phân phối theo ngữ cảnh
 
 Tập dữ liệu tự nhiên được chia thành hai nhóm phục vụ thiết lập thực nghiệm.
 
@@ -411,9 +411,9 @@ Không bắt buộc mọi mẫu có đầy đủ tất cả các trường trên
 
 Việc phân chia theo ngữ cảnh giúp nghiên cứu khả năng xử lý những đặc trưng ngôn ngữ tiếng Việt phụ thuộc vào thông tin ngoài câu, đồng thời phân biệt hạn chế của metric với hạn chế do thiếu thông tin đầu vào.
 
-# 3. Mô hình dịch và thiết lập thực nghiệm
+# 3 Mô hình dịch và thiết lập thực nghiệm
 
-## 3.1. Mục đích lựa chọn mô hình
+## 3.1 Mục đích lựa chọn mô hình
 
 Nghiên cứu sử dụng các mô hình dịch máy nhằm tạo ra những bản dịch đa dạng về chất lượng, cách diễn đạt và loại lỗi để kiểm chứng khả năng đánh giá của các metric tự động.
 
@@ -423,7 +423,7 @@ Do đó, nhóm lựa chọn các mô hình có phương thức huấn luyện, k
 
 Mục tiêu của nghiên cứu không phải xác định mô hình dịch tốt nhất mà là xác định các metric có đánh giá đúng sự khác biệt về chất lượng giữa các bản dịch hay không.
 
-## 3.2. Các mô hình được lựa chọn
+## 3.2 Các mô hình được lựa chọn
 
 | Mô hình | Kiến trúc | Vai trò trong nghiên cứu |
 |---|---|---|
@@ -447,7 +447,7 @@ Mô hình này đồng thời được sử dụng để thực hiện thí nghi
 
 Việc lựa chọn ba mô hình không hàm ý mô hình nào có chất lượng cao hơn. Do mỗi nhóm chỉ có một mô hình đại diện, nghiên cứu không đưa ra kết luận khái quát về toàn bộ các mô hình cùng kiến trúc.
 
-## 3.3. Thiết lập dịch không có ngữ cảnh
+## 3.3 Thiết lập dịch không có ngữ cảnh
 
 Ký hiệu: S0 – Sentence-only.
 
@@ -465,7 +465,7 @@ Các mô hình được yêu cầu tạo bản dịch tiếng Việt, bảo toà
 
 Thiết lập này phản ánh quá trình dịch ở cấp câu, đồng thời tạo điều kiện quan sát những hạn chế khi mô hình không được cung cấp đầy đủ ngữ cảnh.
 
-## 3.4. Thiết lập dịch có ngữ cảnh
+## 3.4 Thiết lập dịch có ngữ cảnh
 
 Ký hiệu: S1 – Context-aware.
 
@@ -497,7 +497,7 @@ Mục đích là xác định:
 
 Kết quả chỉ phản ánh ảnh hưởng của ngữ cảnh đối với mô hình được thực nghiệm, không mặc định khái quát cho mọi mô hình dịch.
 
-## 3.5. Nguyên tắc thiết lập thực nghiệm
+## 3.5 Nguyên tắc thiết lập thực nghiệm
 
 Cấu hình cụ thể của từng mô hình, phương pháp giải mã, prompt và môi trường chạy sẽ được xác định sau khi nhóm nghiên cứu và kiểm tra khả năng hoạt động của các mô hình.
 
@@ -514,7 +514,7 @@ Không bắt buộc ba mô hình sử dụng cùng một cấu hình sinh văn b
 
 Riêng hai điều kiện S0 và S1 của Qwen3 phải sử dụng cùng cấu hình, nhằm hạn chế ảnh hưởng của các biến số ngoài ngữ cảnh.
 
-## 3.6. Nguyên tắc xử lý đầu ra
+## 3.6 Nguyên tắc xử lý đầu ra
 
 Bản dịch được giữ nguyên nhằm phản ánh đúng hành vi của mô hình.
 
@@ -528,9 +528,9 @@ Phân biệt lỗi của mô hình với lỗi kỹ thuật của môi trường
 
 Lưu đồng thời đầu ra nguyên bản và đầu ra sau khi loại bỏ các thành phần kỹ thuật để đảm bảo khả năng kiểm chứng.
 
-# 4. Phương pháp đánh giá nội bộ
+# 4 Phương pháp đánh giá nội bộ
 
-## 4.1. Mục đích
+## 4.1 Mục đích
 
 Đánh giá nội bộ nhằm xác định chất lượng bản dịch dựa trên bộ tiêu chí tiếng Việt được phát triển từ LQM.
 
@@ -538,7 +538,7 @@ Kết quả đánh giá của con người được sử dụng làm chuẩn đ�
 
 Việc có nhiều người đánh giá độc lập giúp hạn chế sự phụ thuộc vào nhận định chủ quan của từng thành viên, đồng thời kiểm chứng khả năng áp dụng nhất quán của bộ tiêu chí.
 
-## 4.2. Số người đánh giá
+## 4.2 Số người đánh giá
 
 | Tập dữ liệu | Phương pháp đánh giá |
 |---|---|
@@ -554,7 +554,7 @@ Các vai trò được luân phiên giữa ba thành viên nhằm cân bằng kh
 
 Đối với dữ liệu thử thách, không thực hiện lại toàn bộ quá trình đánh giá độc lập vì loại lỗi và kết quả kỳ vọng đã được kiểm tra và thống nhất trong quá trình xây dựng.
 
-## 4.3. Thông tin cung cấp cho người đánh giá
+## 4.3 Thông tin cung cấp cho người đánh giá
 
 | Thông tin | Nhóm đánh giá cấp câu | Nhóm thực nghiệm ngữ cảnh |
 |---|---|---|
@@ -577,7 +577,7 @@ Thứ tự bản dịch được xáo trộn nhằm hạn chế thiên lệch th
 
 Không thể đảm bảo người đánh giá hoàn toàn không nhận ra câu nguồn hoặc đặc điểm riêng của từng mô hình. Việc ẩn thông tin chỉ nhằm giảm thiểu ảnh hưởng của những yếu tố này.
 
-## 4.4. Ví dụ về kết quả đánh giá
+## 4.4 Ví dụ về kết quả đánh giá
 
 **Source:** Only five students passed the examination.
 
@@ -592,13 +592,13 @@ Nếu hai lỗi được xác định là độc lập và sử dụng trọng s
 
 Danh sách lỗi và mức độ nghiêm trọng trong ví dụ chỉ mang tính minh họa, phụ thuộc vào bộ tiêu chí cuối cùng.
 
-## 4.5. Đo độ đồng thuận
+## 4.5 Đo độ đồng thuận
 
 Độ đồng thuận được tính trên kết quả đánh giá độc lập, trước khi các thành viên thảo luận hoặc giải quyết bất đồng.
 
 Nghiên cứu xem xét ba khía cạnh của độ đồng thuận.
 
-### 4.5.1. Đồng thuận về sự tồn tại của lỗi
+### 4.5.1 Đồng thuận về sự tồn tại của lỗi
 
 Kiểm tra hai người đánh giá có cùng nhận định bản dịch chứa lỗi hay không.
 
@@ -606,7 +606,7 @@ Sử dụng tỷ lệ đồng thuận trực tiếp và Krippendorff's Alpha cho
 
 Krippendorff's Alpha cho phép xem xét mức độ đồng thuận sau khi tính đến sự trùng hợp ngẫu nhiên và phù hợp với thiết kế không phải mọi thành viên đều đánh giá mọi mẫu.
 
-### 4.5.2. Đồng thuận về loại lỗi
+### 4.5.2 Đồng thuận về loại lỗi
 
 Sử dụng chỉ số Jaccard để đo mức độ trùng khớp giữa các tập hợp loại lỗi được hai người phát hiện.
 
@@ -625,7 +625,7 @@ Những bản dịch được cả hai xác định không có lỗi được b�
 
 Jaccard chỉ phản ánh sự trùng khớp của tập hợp nhãn lỗi, không trực tiếp đo sự đồng thuận về số lượng hoặc vị trí lỗi.
 
-### 4.5.3. Đồng thuận về mức độ nghiêm trọng
+### 4.5.3 Đồng thuận về mức độ nghiêm trọng
 
 Sử dụng Weighted Cohen's Kappa để đánh giá mức độ đồng thuận giữa Minor, Major và Critical đối với những lỗi được xác định là cùng một lỗi.
 
@@ -635,7 +635,7 @@ Những lỗi chỉ được một người phát hiện không được đưa v
 
 Phương thức ghép các lỗi tương ứng và trọng số của Kappa cần được thống nhất trước khi tính toán.
 
-### 4.5.4. Ý nghĩa của các chỉ số
+### 4.5.4 Ý nghĩa của các chỉ số
 
 Ba khía cạnh đồng thuận trả lời những câu hỏi khác nhau:
 
@@ -649,7 +649,7 @@ Không sử dụng một chỉ số duy nhất để kết luận về độ tin
 
 Độ đồng thuận cao cũng không mặc nhiên chứng minh kết quả đánh giá là chính xác, vì các thành viên vẫn có thể cùng bỏ sót một loại lỗi.
 
-## 4.6. Giải quyết bất đồng
+## 4.6 Giải quyết bất đồng
 
 Các bất đồng được chia thành bốn dạng chính.
 
@@ -668,7 +668,7 @@ Không mặc định giải quyết bất đồng bằng cách lấy trung bình
 
 Nếu không đủ căn cứ để xác định lỗi, giữ trạng thái chưa xác định thay vì buộc phải đưa ra một kết luận.
 
-## 4.7. Tổng hợp kết quả cuối cùng
+## 4.7 Tổng hợp kết quả cuối cùng
 
 Kết quả đánh giá cuối cùng được xác định từ danh sách lỗi đã thống nhất sau quá trình giải quyết bất đồng.
 
@@ -684,7 +684,7 @@ Nghiên cứu lưu đồng thời:
 
 Việc lưu kết quả ban đầu giúp đo độ đồng thuận một cách độc lập với quá trình phân xử.
 
-## 4.8. Kiểm soát chất lượng
+## 4.8 Kiểm soát chất lượng
 
 Bộ tiêu chí được cố định trước khi đánh giá dữ liệu chính thức.
 
@@ -696,9 +696,9 @@ Kết quả của các metric tự động và khảo sát bên ngoài không đ
 
 Nếu phát hiện vấn đề cần xem xét lại sau khi đối chiếu với các nguồn đánh giá khác, nhóm lưu kết quả hậu kiểm riêng, không ghi đè kết quả thực nghiệm ban đầu.
 
-# 5. Thiết kế khảo sát bên ngoài
+# 5 Thiết kế khảo sát bên ngoài
 
-## 5.1. Mục đích khảo sát
+## 5.1 Mục đích khảo sát
 
 Đánh giá nội bộ phản ánh nhận định của ba thành viên dựa trên bộ tiêu chí tiếng Việt được phát triển từ LQM. Tuy nhiên, kết quả này có thể chịu ảnh hưởng bởi cách hiểu và quan điểm của nhóm nghiên cứu.
 
@@ -713,7 +713,7 @@ Người tham gia không cần nghiên cứu LQM hoặc học bộ tiêu chí đ
 
 Khảo sát đóng vai trò bổ trợ cho đánh giá nội bộ, không thay thế quá trình phân tích lỗi của nhóm nghiên cứu.
 
-## 5.2. Đối tượng tham gia
+## 5.2 Đối tượng tham gia
 
 Khảo sát hướng đến những người có khả năng đọc hiểu tiếng Việt và tiếng Anh, không yêu cầu có chuyên môn về ngôn ngữ học hoặc dịch thuật.
 
@@ -723,9 +723,9 @@ Do mỗi biểu mẫu chứa nhiều dạng câu hỏi, trong đó có những c
 
 Những người không tự tin về khả năng đọc hiểu tiếng Anh vẫn có thể trả lời các câu hỏi về độ tự nhiên của tiếng Việt. Tuy nhiên, những phản hồi này không được sử dụng để đánh giá độ chính xác nội dung.
 
-## 5.3. Quy mô khảo sát
+## 5.3 Quy mô khảo sát
 
-### 5.3.1. Số lượng câu hỏi và biểu mẫu
+### 5.3.1 Số lượng câu hỏi và biểu mẫu
 
 Khảo sát được tổ chức thành sáu biểu mẫu cố định, mỗi biểu mẫu gồm 10 câu hỏi.
 
@@ -742,7 +742,7 @@ Mỗi người tham gia nhận một trong sáu biểu mẫu. Những người n
 
 Nhóm không cần xây dựng một biểu mẫu riêng cho từng người.
 
-### 5.3.2. Mối quan hệ giữa khảo sát và dữ liệu nghiên cứu
+### 5.3.2 Mối quan hệ giữa khảo sát và dữ liệu nghiên cứu
 
 Khảo sát sử dụng một tập con của Natural Test Set và Challenge Test Set.
 
@@ -764,7 +764,7 @@ Như vậy, khảo sát sử dụng:
 
 Một câu hỏi xếp hạng ba bản dịch vẫn được tính là một câu hỏi. Khi một người trả lời câu hỏi đó, nhóm thu được một phản hồi chứa thông tin về thứ hạng của cả ba bản dịch.
 
-### 5.3.3. Lý do lựa chọn quy mô này
+### 5.3.3 Lý do lựa chọn quy mô này
 
 Nếu khảo sát toàn bộ dữ liệu, nhóm cần huy động một số lượng lớn người tham gia hoặc yêu cầu mỗi người thực hiện quá nhiều câu hỏi.
 
@@ -776,9 +776,9 @@ Sáu biểu mẫu giúp cân bằng giữa độ bao phủ dữ liệu, số ph�
 
 Quy mô này được lựa chọn dựa trên tính khả thi của nghiên cứu, không phải cỡ mẫu được chứng minh tối ưu bằng thống kê.
 
-## 5.4. Phân phối câu hỏi khảo sát
+## 5.4 Phân phối câu hỏi khảo sát
 
-### 5.4.1. Phân phối theo hình thức đánh giá
+### 5.4.1 Phân phối theo hình thức đánh giá
 
 Khảo sát gồm bốn hình thức chính.
 
@@ -794,7 +794,7 @@ Khảo sát gồm bốn hình thức chính.
 
 Xếp hạng và so sánh các bản dịch cung cấp thông tin về sự khác biệt chất lượng, bổ sung cho những nhận định riêng lẻ.
 
-### 5.4.2. Phân phối theo dạng câu hỏi
+### 5.4.2 Phân phối theo dạng câu hỏi
 
 | Dạng câu hỏi | Số câu |
 |---|---:|
@@ -814,7 +814,7 @@ Phân phối 10 câu hỏi Challenge mang tính định hướng và được x�
 
 Do chỉ có một câu hỏi về mức độ nghiêm trọng, kết quả của dạng câu hỏi này mang tính minh họa, không đủ để đưa ra kết luận riêng về toàn bộ các mức độ lỗi.
 
-### 5.4.3. Phân phối theo lĩnh vực
+### 5.4.3 Phân phối theo lĩnh vực
 
 Đối với 30 câu hỏi đánh giá một bản dịch, dữ liệu được phân phối đồng đều giữa sáu lĩnh vực.
 
@@ -834,7 +834,7 @@ Do chỉ có một câu hỏi về mức độ nghiêm trọng, kết quả củ
 
 Dữ liệu thử thách được lựa chọn theo hiện tượng ngôn ngữ cần kiểm chứng, không bắt buộc phân phối đồng đều theo lĩnh vực.
 
-### 5.4.4. Phân phối theo mô hình
+### 5.4.4 Phân phối theo mô hình
 
 30 câu hỏi đánh giá đơn được phân phối đồng đều giữa ba mô hình.
 
@@ -851,7 +851,7 @@ Mỗi câu hỏi so sánh ngữ cảnh chứa hai bản dịch của Qwen3, tư�
 
 Tên mô hình không được hiển thị cho người tham gia.
 
-## 5.5. Thiết kế các dạng câu hỏi
+## 5.5 Thiết kế các dạng câu hỏi
 
 ### Dạng 1 — Đánh giá độ chính xác nội dung
 
@@ -1016,7 +1016,7 @@ Lựa chọn:
 
 **Mục đích:** Khảo sát cách người đọc nhìn nhận mức độ ảnh hưởng và hậu quả thực tế của lỗi dịch.
 
-## 5.6. Phương pháp lựa chọn dữ liệu khảo sát
+## 5.6 Phương pháp lựa chọn dữ liệu khảo sát
 
 Các câu hỏi được lựa chọn từ dữ liệu chính thức theo phân phối đã xác định tại phần 5.4.
 
@@ -1037,9 +1037,9 @@ Câu hỏi từ dữ liệu tự nhiên được lựa chọn trước khi xem k
 
 Câu hỏi từ Challenge được lựa chọn sau khi hoàn thiện tập dữ liệu thử thách nhưng trước khi xem điểm metric.
 
-## 5.7. Tổ chức các biểu mẫu khảo sát
+## 5.7 Tổ chức các biểu mẫu khảo sát
 
-### 5.7.1. Cấu trúc của sáu biểu mẫu
+### 5.7.1 Cấu trúc của sáu biểu mẫu
 
 Mỗi biểu mẫu gồm 10 câu hỏi và bao phủ cả bốn hình thức đánh giá.
 
@@ -1057,7 +1057,7 @@ Các biểu mẫu chứa những câu hỏi khác nhau nhưng có cấu trúc, k
 
 Không có câu hỏi trùng lặp giữa các biểu mẫu.
 
-### 5.7.2. Phân phối biểu mẫu cho người tham gia
+### 5.7.2 Phân phối biểu mẫu cho người tham gia
 
 Nhóm chuẩn bị sáu biểu mẫu cố định. Mỗi người tham gia được phân vào một biểu mẫu.
 
@@ -1078,7 +1078,7 @@ Trong trường hợp này, nhóm ưu tiên gửi biểu mẫu 3 cho người th
 
 Cách tổ chức này chỉ yêu cầu quản lý sáu biểu mẫu, không cần xây dựng hệ thống phân phối riêng từng câu hỏi.
 
-### 5.7.3. Đảm bảo phân phối phản hồi
+### 5.7.3 Đảm bảo phân phối phản hồi
 
 Phân phối dữ liệu được kiểm soát thông qua hai bước:
 
@@ -1093,7 +1093,7 @@ Trong trường hợp người tham gia chỉ hoàn thành một phần biểu m
 
 Nếu không đạt được phân phối dự kiến, nhóm báo cáo mức độ mất cân bằng thực tế thay vì giả định mọi câu hỏi đều có số phản hồi bằng nhau.
 
-### 5.7.4. Nguyên tắc tham gia
+### 5.7.4 Nguyên tắc tham gia
 
 Người tham gia không có nghĩa vụ hoàn thành toàn bộ khảo sát.
 
@@ -1103,9 +1103,9 @@ Các câu hỏi so sánh và xếp hạng được xáo trộn vị trí bản d
 
 Nội dung câu hỏi không thay đổi giữa những người nhận cùng một biểu mẫu.
 
-## 5.8. Số lượng người tham gia và thời gian khảo sát
+## 5.8 Số lượng người tham gia và thời gian khảo sát
 
-### 5.8.1. Số lượng người tham gia
+### 5.8.1 Số lượng người tham gia
 
 | Người hoàn thành mỗi biểu mẫu | Tổng người tham gia | Tổng phản hồi |
 |---:|---:|---:|
@@ -1121,7 +1121,7 @@ Bảng trên giả định mỗi người hoàn thành một biểu mẫu và t�
 
 Nếu một người thực hiện nhiều biểu mẫu, số người riêng biệt có thể thấp hơn, nhưng mỗi câu hỏi vẫn cần nhận phản hồi từ những người khác nhau.
 
-### 5.8.2. Thời gian khảo sát
+### 5.8.2 Thời gian khảo sát
 
 Thời gian trả lời phụ thuộc vào số bản dịch và mức độ phức tạp của câu hỏi.
 
@@ -1137,7 +1137,7 @@ Với 10 câu hỏi, mỗi biểu mẫu dự kiến mất khoảng 16–17 phút
 
 Nếu thời gian quá dài, nhóm ưu tiên đơn giản hóa câu hỏi và cách trình bày trước khi xem xét giảm số câu từ 10 xuống 8.
 
-## 5.9. Kiểm soát chất lượng khảo sát
+## 5.9 Kiểm soát chất lượng khảo sát
 
 ### Thử nghiệm biểu mẫu
 
@@ -1163,7 +1163,7 @@ Không loại bỏ phản hồi vì người tham gia đưa ra nhận định kh
 
 Người tham gia có thể giải thích lý do lựa chọn hoặc chỉ ra phần có vấn đề trong bản dịch. Phần giải thích không bắt buộc.
 
-## 5.10. Tổng hợp kết quả khảo sát
+## 5.10 Tổng hợp kết quả khảo sát
 
 Các dạng câu hỏi được phân tích riêng vì chúng phản ánh những khía cạnh khác nhau của chất lượng dịch.
 
@@ -1196,7 +1196,7 @@ Không gộp tất cả các dạng câu hỏi thành một điểm chất lư�
 
 Những lựa chọn không chắc chắn được báo cáo riêng, không mặc định tương đương với không có lỗi hoặc hai bản dịch có chất lượng bằng nhau.
 
-## 5.11. Mối quan hệ giữa khảo sát và đánh giá nội bộ
+## 5.11 Mối quan hệ giữa khảo sát và đánh giá nội bộ
 
 | Khía cạnh | Đánh giá nội bộ | Khảo sát bên ngoài |
 |---|---|---|
@@ -1214,9 +1214,9 @@ Không mặc định đánh giá nội bộ hoặc đánh giá bên ngoài luôn
 
 Do khảo sát sử dụng một tập con dữ liệu và người tham gia tự nguyện, kết luận cần giới hạn trong phạm vi mẫu và nhóm người tham gia thực tế.
 
-# 6. Nguồn dữ liệu và quy trình xây dựng dữ liệu
+# 6 Nguồn dữ liệu và quy trình xây dựng dữ liệu
 
-## 6.1. Tổng quan quy trình
+## 6.1 Tổng quan quy trình
 
 Quá trình xây dựng dữ liệu được chia thành các bước:
 
@@ -1235,9 +1235,9 @@ Quá trình xây dựng dữ liệu được chia thành các bước:
 
 Các bước được tổ chức nhằm đảm bảo dữ liệu có nguồn gốc rõ ràng, đáp ứng phân phối nghiên cứu và hạn chế việc lựa chọn mẫu dựa trên kết quả thực nghiệm.
 
-## 6.2. Nguyên tắc lựa chọn nguồn dữ liệu
+## 6.2 Nguyên tắc lựa chọn nguồn dữ liệu
 
-### 6.2.1. Sử dụng văn bản tiếng Anh thực tế
+### 6.2.1 Sử dụng văn bản tiếng Anh thực tế
 
 Dữ liệu được thu thập trực tiếp từ những văn bản tiếng Anh đã tồn tại, thay vì yêu cầu mô hình ngôn ngữ lớn tạo toàn bộ câu nguồn.
 
@@ -1245,7 +1245,7 @@ Cách tiếp cận này giúp duy trì tính tự nhiên của nội dung, sự 
 
 Không sử dụng LLM để viết lại câu nguồn nhằm cố tình làm cho bản dịch trở nên khó hơn.
 
-### 6.2.2. Không sử dụng trực tiếp tập dữ liệu huấn luyện của mô hình
+### 6.2.2 Không sử dụng trực tiếp tập dữ liệu huấn luyện của mô hình
 
 Các tập dữ liệu song ngữ như MTet và PhoMT đã được sử dụng để huấn luyện EnViT5.
 
@@ -1257,7 +1257,7 @@ Do đó, nghiên cứu lựa chọn văn bản tiếng Anh từ các nguồn đ�
 
 Phương pháp này giúp giảm nguy cơ trùng lặp với dữ liệu huấn luyện đã được công bố, nhưng không đảm bảo loại bỏ hoàn toàn khả năng mô hình đã tiếp xúc với văn bản trong quá trình pretraining.
 
-### 6.2.3. Thu thập văn bản có ngữ cảnh
+### 6.2.3 Thu thập văn bản có ngữ cảnh
 
 Không thu thập trực tiếp những câu tiếng Anh rời rạc mà không biết xuất xứ.
 
@@ -1271,9 +1271,9 @@ Việc giữ văn bản gốc giúp:
 - Xây dựng bản dịch tham chiếu phù hợp.
 - Kiểm chứng lại dữ liệu khi phát hiện vấn đề.
 
-## 6.3. Nguồn dữ liệu
+## 6.3 Nguồn dữ liệu
 
-### 6.3.1. Tổng hợp nguồn dữ liệu đề xuất
+### 6.3.1 Tổng hợp nguồn dữ liệu đề xuất
 
 | Lĩnh vực | Nguồn chính | Loại văn bản | Phương thức thu thập |
 |---|---|---|---|
@@ -1288,7 +1288,7 @@ Các nguồn được lựa chọn dựa trên khả năng tiếp cận văn b�
 
 Đây là danh sách nguồn đề xuất chính thức trong thiết kế. Khả năng truy cập và số lượng mẫu đạt yêu cầu cần được kiểm tra trước khi tiến hành thu thập toàn bộ.
 
-### 6.3.2. Tin tức – kinh tế
+### 6.3.2 Tin tức – kinh tế
 
 **Nguồn:** [English Wikinews](https://en.wikinews.org/)
 
@@ -1310,7 +1310,7 @@ Wikinews chuyển sang trạng thái chỉ đọc từ ngày 4/5/2026. Vì vậy
 
 **Hạn chế:** Wikinews không đại diện đầy đủ cho toàn bộ văn phong báo chí chuyên nghiệp và báo chí kinh tế.
 
-### 6.3.3. Khoa học – công nghệ
+### 6.3.3 Khoa học – công nghệ
 
 **Nguồn:** [English Wikibooks](https://en.wikibooks.org/)
 
@@ -1334,7 +1334,7 @@ Nguồn này phù hợp để khảo sát:
 
 **Hạn chế:** Văn bản từ Wikibooks chủ yếu mang tính giáo dục, không đại diện đầy đủ cho văn phong bài báo khoa học chuyên sâu.
 
-### 6.3.4. Hướng dẫn – đời sống
+### 6.3.4 Hướng dẫn – đời sống
 
 **Nguồn:** [Wikibooks Cookbook](https://en.wikibooks.org/wiki/Cookbook) và các sách hướng dẫn phù hợp trên Wikibooks.
 
@@ -1355,7 +1355,7 @@ Không lấy danh sách nguyên liệu hoặc các bước rời rạc không đ
 
 **Hạn chế:** Nếu sử dụng quá nhiều dữ liệu từ Cookbook, lĩnh vực hướng dẫn – đời sống có thể bị thiên lệch về nội dung nấu ăn. Do đó, cần mở rộng sang những sách hướng dẫn sinh hoạt và thực hành khác nếu cần.
 
-### 6.3.5. Hội thoại
+### 6.3.5 Hội thoại
 
 **Nguồn:** [Pratham Books Source Repository](https://github.com/global-asp/pb-source)
 
@@ -1379,7 +1379,7 @@ Nguồn này đặc biệt phù hợp với nghiên cứu những đặc trưng 
 
 Kết quả nghiên cứu cần được diễn giải phù hợp với đặc điểm này.
 
-### 6.3.6. Kể chuyện – văn hóa
+### 6.3.6 Kể chuyện – văn hóa
 
 **Nguồn:** [Pratham Books Source Repository](https://github.com/global-asp/pb-source)
 
@@ -1399,7 +1399,7 @@ Nguồn này phục vụ việc khảo sát:
 
 **Hạn chế:** Dữ liệu có thể tập trung vào một số bối cảnh văn hóa và nhóm độc giả nhất định, không đại diện cho toàn bộ văn học hoặc truyện kể tiếng Anh.
 
-### 6.3.7. Hành chính – trang trọng
+### 6.3.7 Hành chính – trang trọng
 
 **Nguồn:** [Federal Register](https://www.federalregister.gov/)
 
@@ -1422,7 +1422,7 @@ Hạn chế những đoạn văn sử dụng quá nhiều thuật ngữ pháp l�
 
 **Hạn chế:** Văn bản hành chính Hoa Kỳ có những đặc điểm riêng về hệ thống pháp luật và cách trình bày, không đại diện cho toàn bộ văn bản hành chính tiếng Anh.
 
-## 6.4. Kiểm tra giấy phép và quyền sử dụng
+## 6.4 Kiểm tra giấy phép và quyền sử dụng
 
 Trước khi thu thập dữ liệu, nhóm kiểm tra điều kiện sử dụng của từng nguồn.
 
@@ -1445,9 +1445,9 @@ Nếu không xác định được quyền tạo bản dịch hoặc lưu trữ 
 
 Khi phát hành dữ liệu, các thành phần phải tuân thủ giấy phép tương ứng của nguồn gốc. Không gộp toàn bộ dữ liệu thành một giấy phép chung nếu điều kiện của các nguồn khác nhau.
 
-## 6.5. Quy trình thu thập dữ liệu
+## 6.5 Quy trình thu thập dữ liệu
 
-### 6.5.1. Quy mô thu thập ban đầu
+### 6.5.1 Quy mô thu thập ban đầu
 
 Nhóm không thu thập đúng 240 câu rồi sử dụng trực tiếp.
 
@@ -1471,7 +1471,7 @@ Nếu chưa đủ số câu đạt yêu cầu, tiếp tục thu thập thêm the
 
 Dữ liệu Challenge được bổ sung riêng sau khi xác định những hiện tượng cần kiểm chứng.
 
-### 6.5.2. Thu thập Wikinews và Wikibooks
+### 6.5.2 Thu thập Wikinews và Wikibooks
 
 Sử dụng MediaWiki Action API thay vì trực tiếp cào toàn bộ giao diện website.
 
@@ -1510,7 +1510,7 @@ Khi gặp lỗi truy cập tạm thời, thực hiện lại yêu cầu với kh
 
 Nếu Wikinews API không khả dụng, xem xét bản lưu trữ chính thức sau khi kiểm tra phiên bản và giấy phép.
 
-### 6.5.3. Thu thập Pratham Books
+### 6.5.3 Thu thập Pratham Books
 
 Tải repository `global-asp/pb-source` và lưu commit SHA tại thời điểm thu thập.
 
@@ -1531,7 +1531,7 @@ Không cập nhật repository giữa quá trình xây dựng dữ liệu nếu 
 
 Việc cố định commit giúp đảm bảo nhóm có thể truy xuất lại đúng văn bản đã sử dụng.
 
-### 6.5.4. Thu thập Federal Register
+### 6.5.4 Thu thập Federal Register
 
 Sử dụng [Federal Register REST API](https://www.federalregister.gov/developers/documentation/api/v1).
 
@@ -1568,9 +1568,9 @@ Không lấy bình luận của cá nhân, tài liệu đính kèm hoặc trích
 
 Các tham số và trường dữ liệu trả về cần được kiểm tra bằng một lượt truy vấn nhỏ trước khi chạy thu thập chính thức.
 
-## 6.6. Tiền xử lý dữ liệu
+## 6.6 Tiền xử lý dữ liệu
 
-### 6.6.1. Chuẩn hóa văn bản
+### 6.6.1 Chuẩn hóa văn bản
 
 Văn bản được chuẩn hóa nhằm loại bỏ những thành phần kỹ thuật không liên quan đến nội dung.
 
@@ -1587,7 +1587,7 @@ Không tự ý sửa ngữ pháp, thay đổi từ ngữ, loại bỏ dấu câu
 
 Lưu đồng thời văn bản nguyên bản và văn bản đã chuẩn hóa.
 
-### 6.6.2. Tách câu
+### 6.6.2 Tách câu
 
 Sử dụng spaCy với mô hình tiếng Anh `en_core_web_sm` làm công cụ tách câu ban đầu.
 
@@ -1606,7 +1606,7 @@ Không gộp lời nói của nhiều nhân vật thành cùng một câu nguồ
 
 Mỗi câu lưu vị trí trong đoạn văn và tài liệu gốc để có thể kiểm tra lại khi cần thiết.
 
-### 6.6.3. Kiểm tra ngôn ngữ
+### 6.6.3 Kiểm tra ngôn ngữ
 
 Sử dụng fastText Language Identification (`lid.176.bin`) để sàng lọc những câu không phải tiếng Anh.
 
@@ -1618,7 +1618,7 @@ Công cụ nhận diện ngôn ngữ chỉ hỗ trợ lọc dữ liệu, không 
 
 Đối với bản dịch do mô hình tạo ra, việc sinh sai ngôn ngữ được ghi nhận là một lỗi của mô hình, không phải lý do để tự động xóa bản dịch khỏi dữ liệu thực nghiệm.
 
-### 6.6.4. Loại bỏ dữ liệu trùng lặp
+### 6.6.4 Loại bỏ dữ liệu trùng lặp
 
 Dữ liệu có thể xuất hiện nhiều lần do bài viết được đăng lại, nhiều trang chứa cùng nội dung hoặc các tài liệu có đoạn văn tương tự.
 
@@ -1639,7 +1639,7 @@ Không để các câu thuộc cùng một nhóm trùng lặp xuất hiện ở 
 
 Không áp dụng quy tắc loại bỏ gần trùng lặp giữa hai bản dịch của cùng một cặp Challenge, vì sự tương đồng này là chủ đích của thiết kế thực nghiệm.
 
-### 6.6.5. Lọc chất lượng câu nguồn
+### 6.6.5 Lọc chất lượng câu nguồn
 
 Loại bỏ các trường hợp:
 
@@ -1656,7 +1656,7 @@ Các câu không đạt giới hạn đầu vào của mô hình được loại
 
 Giới hạn token cụ thể được xác định sau khi nhóm chốt cấu hình tại phần 3.
 
-### 6.6.6. Ghi nhận hiện tượng ngôn ngữ
+### 6.6.6 Ghi nhận hiện tượng ngôn ngữ
 
 Trước khi sinh bản dịch, nhóm ghi nhận những hiện tượng có thể quan sát trong câu nguồn, chẳng hạn:
 
@@ -1678,9 +1678,9 @@ Ví dụ, một câu có chứa phủ định không có nghĩa là mô hình s�
 
 Việc ghi nhận hiện tượng từ trước giúp nhóm lựa chọn dữ liệu đa dạng mà không cần dựa vào kết quả của mô hình hoặc metric.
 
-## 6.7. Xây dựng và phân chia các tập dữ liệu
+## 6.7 Xây dựng và phân chia các tập dữ liệu
 
-### 6.7.1. Phân chia theo văn bản gốc
+### 6.7.1 Phân chia theo văn bản gốc
 
 Development Set, Natural Test Set và Challenge Test Set sử dụng các câu nguồn riêng biệt.
 
@@ -1690,7 +1690,7 @@ Các câu gần trùng lặp cũng cần được phân vào cùng một nhóm t
 
 Mục đích là hạn chế việc những mẫu đã được sử dụng để hoàn thiện bộ tiêu chí xuất hiện lại dưới hình thức tương tự trong tập đánh giá chính thức.
 
-### 6.7.2. Lựa chọn Development Set
+### 6.7.2 Lựa chọn Development Set
 
 Chọn 10 câu nguồn trước khi lựa chọn tập dữ liệu tự nhiên chính thức.
 
@@ -1700,7 +1700,7 @@ Không yêu cầu phân phối đồng đều tuyệt đối vì quy mô tập c
 
 Dữ liệu đánh giá thử không được lựa chọn dựa trên điểm của các metric tự động.
 
-### 6.7.3. Lựa chọn Natural Test Set
+### 6.7.3 Lựa chọn Natural Test Set
 
 Chọn 240 câu nguồn theo các điều kiện đã xác định tại phần 2.
 
@@ -1716,7 +1716,7 @@ Mỗi lĩnh vực sử dụng ít nhất 20 tài liệu gốc riêng biệt. M�
 
 Quy định này nhằm hạn chế việc dữ liệu bị chi phối bởi văn phong, chủ đề hoặc từ vựng của một số ít tài liệu.
 
-### 6.7.4. Phương pháp lấy mẫu
+### 6.7.4 Phương pháp lấy mẫu
 
 Sử dụng phương pháp lấy mẫu phân tầng có ràng buộc (Constrained Stratified Sampling).
 
@@ -1739,9 +1739,9 @@ Không tự ý thay đổi số lượng câu giữa các lĩnh vực chỉ vì 
 
 Nếu không thể tìm đủ dữ liệu từ nguồn đã lựa chọn, ghi nhận vấn đề và thống nhất nguồn thay thế trước khi cố định tập dữ liệu.
 
-## 6.8. Xây dựng và lưu trữ ngữ cảnh
+## 6.8 Xây dựng và lưu trữ ngữ cảnh
 
-### 6.8.1. Ngữ cảnh của tập dữ liệu tự nhiên
+### 6.8.1 Ngữ cảnh của tập dữ liệu tự nhiên
 
 Đối với 80 câu thuộc hội thoại và kể chuyện, nhóm xây dựng một gói ngữ cảnh thống nhất phục vụ quá trình dịch và đánh giá.
 
@@ -1758,7 +1758,7 @@ Gói ngữ cảnh gồm:
 
 Tổng độ dài ngữ cảnh tiếng Anh không vượt quá 160 từ, theo thiết lập tại phần 3.
 
-### 6.8.2. Kiểm tra chất lượng ngữ cảnh
+### 6.8.2 Kiểm tra chất lượng ngữ cảnh
 
 Ngữ cảnh được lựa chọn phải có giá trị thực sự đối với việc hiểu hoặc dịch câu nguồn.
 
@@ -1774,9 +1774,9 @@ Những mẫu phụ thuộc ngữ cảnh nhưng không có đủ thông tin tron
 
 Đối với 160 câu còn lại, nhóm vẫn lưu tài liệu gốc và vị trí của câu để kiểm chứng, nhưng không yêu cầu cung cấp ngữ cảnh bổ sung trong điều kiện thực nghiệm chính.
 
-## 6.9. Xây dựng bản dịch tham chiếu
+## 6.9 Xây dựng bản dịch tham chiếu
 
-### 6.9.1. Vai trò của bản dịch tham chiếu
+### 6.9.1 Vai trò của bản dịch tham chiếu
 
 Bản dịch tham chiếu (Reference) là một bản dịch tiếng Việt hợp lệ do con người tạo ra và kiểm tra.
 
@@ -1786,7 +1786,7 @@ Reference không phải đáp án duy nhất của câu nguồn.
 
 Một bản dịch khác reference về từ ngữ, cấu trúc hoặc cách diễn đạt vẫn có thể hoàn toàn đúng.
 
-### 6.9.2. Quy trình xây dựng
+### 6.9.2 Quy trình xây dựng
 
 Mỗi bản dịch tham chiếu được thực hiện theo ba bước.
 
@@ -1815,7 +1815,7 @@ Nếu hai thành viên không thống nhất về một cách dịch, thành vi�
 
 Bản dịch tham chiếu chỉ được sử dụng sau khi những vấn đề đã được giải quyết.
 
-### 6.9.3. Nguyên tắc dịch tham chiếu
+### 6.9.3 Nguyên tắc dịch tham chiếu
 
 Bản dịch tham chiếu phải:
 
@@ -1830,7 +1830,7 @@ Không sử dụng bản dịch từ các mô hình đang được nghiên cứu
 
 Không lựa chọn bản dịch mô hình tốt nhất rồi chỉnh sửa thành reference vì điều này có thể làm thiên lệch kết quả của các metric dựa trên bản dịch tham chiếu.
 
-### 6.9.4. Quy mô bản dịch tham chiếu
+### 6.9.4 Quy mô bản dịch tham chiếu
 
 | Tập dữ liệu | Số bản dịch tham chiếu |
 |---|---:|
@@ -1843,7 +1843,7 @@ Reference của mỗi câu nguồn chỉ được tạo một lần.
 
 Hai điều kiện dịch có và không có ngữ cảnh của cùng một câu nguồn sử dụng chung reference, được xây dựng dựa trên ý nghĩa của câu trong ngữ cảnh thực tế.
 
-## 6.10. Sinh bản dịch tự nhiên
+## 6.10 Sinh bản dịch tự nhiên
 
 Sau khi hoàn thành và kiểm tra câu nguồn, ngữ cảnh và bản dịch tham chiếu, nhóm tiến hành sinh bản dịch theo phần 3.
 
@@ -1864,9 +1864,9 @@ Nếu mô hình không thể tạo bản dịch do lỗi kỹ thuật, ghi nhậ
 
 Toàn bộ đầu ra được lưu cùng mã câu nguồn, mô hình, điều kiện thực nghiệm và phiên bản cấu hình.
 
-## 6.11. Xây dựng Challenge Test Set
+## 6.11 Xây dựng Challenge Test Set
 
-### 6.11.1. Thời điểm xây dựng
+### 6.11.1 Thời điểm xây dựng
 
 Challenge Test Set được xây dựng sau khi:
 
@@ -1878,7 +1878,7 @@ Việc xác định loại lỗi và số lượng mẫu tuân theo phương ph�
 
 Không sử dụng điểm số của các metric tự động để quyết định những lỗi nào được đưa vào Challenge.
 
-### 6.11.2. Lựa chọn hiện tượng cần kiểm chứng
+### 6.11.2 Lựa chọn hiện tượng cần kiểm chứng
 
 Ưu tiên những hiện tượng:
 
@@ -1890,7 +1890,7 @@ Không sử dụng điểm số của các metric tự động để quyết đ�
 
 Danh sách loại lỗi được lựa chọn và số lượng mẫu tương ứng cần được thống nhất trước khi xây dựng toàn bộ Challenge.
 
-### 6.11.3. Lựa chọn câu nguồn
+### 6.11.3 Lựa chọn câu nguồn
 
 Câu nguồn được lấy từ văn bản thực tế hoặc tập ứng viên chưa sử dụng.
 
@@ -1900,7 +1900,7 @@ Câu nguồn phải có đủ thông tin để xác định bản dịch hợp l
 
 Nếu lỗi phụ thuộc vào ngữ cảnh, lưu thông tin ngữ cảnh theo nguyên tắc tại phần 6.8.
 
-### 6.11.4. Xây dựng cặp đúng – sai
+### 6.11.4 Xây dựng cặp đúng – sai
 
 Mỗi cặp gồm một bản dịch đúng và một bản dịch chứa lỗi có chủ đích.
 
@@ -1919,7 +1919,7 @@ Ví dụ:
 
 Không đồng thời thay đổi số liệu, thời gian, chủ thể hoặc các thành phần không liên quan nếu mục tiêu chỉ là kiểm tra phủ định.
 
-### 6.11.5. Xây dựng cặp đúng – đúng
+### 6.11.5 Xây dựng cặp đúng – đúng
 
 Mỗi cặp gồm hai bản dịch đều hợp lệ nhưng có cách diễn đạt khác nhau.
 
@@ -1940,7 +1940,7 @@ Mục đích là kiểm tra liệu metric có phạt quá mức sự khác biệ
 
 Bản dịch đúng không được mặc định sao chép nguyên văn reference, tránh tạo lợi thế cho metric dựa trên mức độ trùng khớp văn bản.
 
-### 6.11.6. Xây dựng cặp lỗi nhẹ – lỗi nặng
+### 6.11.6 Xây dựng cặp lỗi nhẹ – lỗi nặng
 
 Mỗi cặp gồm hai bản dịch đều có lỗi nhưng mức độ ảnh hưởng khác nhau.
 
@@ -1963,7 +1963,7 @@ Một cặp lỗi nhẹ – lỗi nặng chỉ được chấp nhận khi cả h
 
 Nếu sử dụng hai loại lỗi khác nhau, chỉ được diễn giải kết quả như khả năng phản ánh chất lượng tương đối giữa hai mức độ lỗi, không được khẳng định đã cô lập riêng tác động của mức độ nghiêm trọng.
 
-### 6.11.7. Kiểm tra chéo
+### 6.11.7 Kiểm tra chéo
 
 Một thành viên xây dựng cặp bản dịch. Hai thành viên còn lại kiểm tra chất lượng và kết quả kỳ vọng.
 
@@ -1980,7 +1980,7 @@ Nếu chưa đạt yêu cầu, sửa hoặc thay thế mẫu trước khi cố �
 
 Sau khi cả nhóm thống nhất, không cần thực hiện thêm một vòng đánh giá độc lập toàn bộ Challenge.
 
-### 6.11.8. Cố định dữ liệu thử thách
+### 6.11.8 Cố định dữ liệu thử thách
 
 Mỗi cặp lưu các thông tin:
 
@@ -1997,7 +1997,7 @@ Toàn bộ Challenge Test Set được cố định trước khi xem kết quả
 
 Không sửa hoặc thay thế cặp bản dịch chỉ vì metric cho kết quả khác với kỳ vọng của nhóm.
 
-## 6.12. Xây dựng dữ liệu khảo sát
+## 6.12 Xây dựng dữ liệu khảo sát
 
 Dữ liệu khảo sát được lựa chọn từ Natural Test Set và Challenge Test Set theo phương pháp tại phần 5.
 
@@ -2021,7 +2021,7 @@ Các câu hỏi Natural được lựa chọn trước khi xem kết quả đán
 
 Dữ liệu khảo sát không làm tăng số lượng câu nguồn hoặc bản dịch của tập dữ liệu chính thức.
 
-## 6.13. Lưu trữ và quản lý dữ liệu
+## 6.13 Lưu trữ và quản lý dữ liệu
 
 Dữ liệu được lưu thành các nhóm riêng biệt thay vì gộp toàn bộ thành một tệp duy nhất.
 
@@ -2047,7 +2047,7 @@ Lưu thông tin phiên bản và SHA-256 của những tập dữ liệu đã ho
 
 Không ghi đè dữ liệu nguyên bản khi thực hiện tiền xử lý, sửa bản dịch tham chiếu hoặc xử lý bất đồng.
 
-## 6.14. Kiểm soát chất lượng trước thực nghiệm
+## 6.14 Kiểm soát chất lượng trước thực nghiệm
 
 Trước khi sử dụng dữ liệu, nhóm kiểm tra các điều kiện sau.
 
@@ -2068,7 +2068,7 @@ Nếu dữ liệu chưa đạt yêu cầu, nhóm xử lý ở bước tương �
 
 Không xem việc có đủ số lượng mẫu là điều kiện duy nhất để dữ liệu đạt chất lượng.
 
-## 6.15. Cố định dữ liệu và hạn chế thiên lệch
+## 6.15 Cố định dữ liệu và hạn chế thiên lệch
 
 Việc cố định dữ liệu được thực hiện theo từng giai đoạn.
 
@@ -2090,9 +2090,9 @@ Nếu phát hiện lỗi trong dữ liệu sau khi đã chạy thực nghiệm, 
 
 Không âm thầm thay thế dữ liệu hoặc ghi đè kết quả ban đầu.
 
-# 7. Nguồn lực và tính khả thi
+# 7 Nguồn lực và tính khả thi
 
-## 7.1. Mục đích
+## 7.1 Mục đích
 
 Phần này xác định khối lượng công việc và tài nguyên cần thiết để triển khai nghiên cứu.
 
@@ -2100,7 +2100,7 @@ Các ước tính được sử dụng để xem xét tính khả thi của thi�
 
 Những thông số chưa có kết quả thực nghiệm được giữ dưới dạng giả định ban đầu và được cập nhật sau khi đánh giá thử.
 
-## 7.2. Khối lượng đánh giá nội bộ
+## 7.2 Khối lượng đánh giá nội bộ
 
 Theo phương pháp đã xác định tại phần 4, cả ba thành viên đánh giá độc lập tập đánh giá thử, trong khi mỗi bản dịch thuộc tập dữ liệu tự nhiên được hai thành viên đánh giá độc lập.
 
@@ -2118,23 +2118,23 @@ Tập Challenge không được tính vào bảng trên vì chất lượng và 
 
 Thời gian thảo luận, hoàn thiện bộ tiêu chí và giải quyết bất đồng cũng được tính riêng.
 
-### 7.2.1. Xác định thời gian đánh giá thực tế
+### 7.2.1 Xác định thời gian đánh giá thực tế
 
 Thời gian 4 phút mỗi lượt chỉ là giả định để dự trù nguồn lực.
 
 Trong quá trình đánh giá thử, nhóm ghi nhận thời gian đánh giá từng bản dịch để ước tính khối lượng công việc chính xác hơn.
 
 | Thời gian trung bình mỗi lượt | Tổng giờ đánh giá độc lập |
-|---|---:|
-| 2 phút | 56,3 giờ |
-| 3 phút | 84,5 giờ |
-| 4 phút | 112,7 giờ |
-| 5 phút | 140,8 giờ |
-| 6 phút | 169 giờ |
+| ----------------------------- | ------------------------: |
+| 2 phút                        |                  56,3 giờ |
+| 3 phút                        |                  84,5 giờ |
+| 4 phút                        |                 112,7 giờ |
+| 5 phút                        |                 140,8 giờ |
+| 6 phút                        |                   169 giờ |
 
 Thời gian trung bình được sử dụng để ước tính tổng khối lượng công việc. Trung vị và phân bố thời gian được sử dụng để xác định những trường hợp cần nhiều thời gian đánh giá hơn.
 
-## 7.3. Khối lượng giải quyết bất đồng
+## 7.3 Khối lượng giải quyết bất đồng
 
 Trong tập dữ liệu tự nhiên, thành viên thứ ba chỉ tham gia đánh giá những bản dịch có bất đồng giữa hai người đánh giá ban đầu.
 
@@ -2161,7 +2161,7 @@ Ví dụ, nếu mỗi trường hợp cần trung bình 4 phút để giải quy
 
 Tỷ lệ bất đồng và thời gian phân xử được ước tính lại sau khi hoàn thành tập đánh giá thử.
 
-## 7.4. Khối lượng xây dựng bản dịch tham chiếu
+## 7.4 Khối lượng xây dựng bản dịch tham chiếu
 
 Mỗi câu nguồn riêng biệt cần một bản dịch tham chiếu do con người thực hiện và kiểm chứng.
 
@@ -2190,7 +2190,7 @@ H_reference_challenge = 8N / 60 giờ.
 
 Thời gian trên chưa bao gồm những trường hợp cần thảo luận hoặc sửa đổi nhiều lần.
 
-## 7.5. Khối lượng xây dựng dữ liệu thử thách
+## 7.5 Khối lượng xây dựng dữ liệu thử thách
 
 Việc xây dựng một cặp dữ liệu thử thách bao gồm:
 
@@ -2224,9 +2224,9 @@ Sau khi hoàn thiện bộ tiêu chí đánh giá tiếng Việt, nhóm xây d�
 
 Kết quả này được sử dụng cùng với phương pháp xác định cỡ mẫu tại phần 1 để quyết định quy mô Challenge cuối cùng.
 
-## 7.6. Nguồn lực khảo sát bên ngoài
+## 7.6 Nguồn lực khảo sát bên ngoài
 
-### 7.6.1. Quy mô khảo sát
+### 7.6.1 Quy mô khảo sát
 
 | Thành phần | Số lượng |
 |---|---:|
@@ -2239,7 +2239,7 @@ Kết quả này được sử dụng cùng với phương pháp xác định c�
 
 Số người tham gia dự kiến được tính trong điều kiện mỗi người hoàn thành một biểu mẫu.
 
-### 7.6.2. Thời gian đóng góp của người tham gia
+### 7.6.2 Thời gian đóng góp của người tham gia
 
 Các hình thức khảo sát có khối lượng đọc khác nhau.
 
@@ -2264,7 +2264,7 @@ Trung bình, mỗi biểu mẫu cần khoảng 16–17 phút để hoàn thành.
 
 Thời gian thực tế được xác định lại trong quá trình thử nghiệm biểu mẫu.
 
-### 7.6.3. Nguồn lực tổ chức khảo sát
+### 7.6.3 Nguồn lực tổ chức khảo sát
 
 Ngoài thời gian đóng góp của người tham gia, nhóm cần thực hiện:
 
@@ -2279,7 +2279,7 @@ Do sử dụng sáu biểu mẫu cố định, nhóm không cần xây dựng h�
 
 Khảo sát bên ngoài là nguồn bằng chứng bổ trợ. Việc không đạt đủ số phản hồi dự kiến không làm mất hiệu lực của tập đánh giá nội bộ.
 
-## 7.7. Tài nguyên tính toán
+## 7.7 Tài nguyên tính toán
 
 Nghiên cứu sử dụng các mô hình dịch và mô hình đánh giá đã được huấn luyện. Không yêu cầu huấn luyện hoặc fine-tuning mô hình mới.
 
@@ -2297,7 +2297,7 @@ Có thể sử dụng Kaggle Notebook hoặc môi trường GPU khác có tài n
 
 Không cố định trước loại GPU, dung lượng VRAM hoặc phương pháp lượng tử hóa. Các thông số này được xác định cùng với cấu hình mô hình tại phần 3.
 
-## 7.8. Tổng hợp nguồn lực
+## 7.8 Tổng hợp nguồn lực
 
 ### Nguồn lực trực tiếp đã có thể ước tính
 
@@ -2329,7 +2329,7 @@ H_total = 146 + H_adjudication + N(8 + Tc)/60
 
 Công thức này không bao gồm những công việc chưa đủ cơ sở định lượng, do đó không được xem là tổng thời gian hoàn thành toàn bộ nghiên cứu.
 
-## 7.9. Rủi ro và phương án đảm bảo tính khả thi
+## 7.9 Rủi ro và phương án đảm bảo tính khả thi
 
 | Rủi ro | Phương án xử lý |
 |---|---|

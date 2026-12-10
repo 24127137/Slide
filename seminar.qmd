@@ -22,7 +22,7 @@ Seminar định hướng nghiên cứu
 Seminar trình bày định hướng đánh giá chất lượng dịch máy Anh-Việt. Nhóm đã xây dựng thiết kế thực nghiệm và bộ 27 tiêu chí đề xuất. Bài trình bày đi từ cơ sở chọn LQM đến cách xây dựng dữ liệu, gán nhãn và đối chiếu các phương pháp đánh giá. Pilot sẽ xác nhận phạm vi áp dụng trước khi khóa bộ tiêu chí.
 :::
 
-## 02. Bối cảnh: Các hứng đánh giá dịch máy
+## 02. Bối cảnh: Các hướng đánh giá dịch máy
 
 :::: {.columns}
 ::: {.column width="56%"}
