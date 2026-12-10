@@ -205,7 +205,7 @@ Bước đầu tiên là xác định quy mô và thành phần dữ liệu.
 |---|---:|
 | Natural (tự nhiên): 240 $\times$ 3 | 720 |
 | Context extension (bổ sung ngữ cảnh) | 80 |
-| Challenge (thử thách): 80 $\times$ 2 | 160 |
+| Challenge (thử thách): 80 $\times$ 2 | chưa xác định |
 | **Tổng** | **960** |
 :::
 ::: {.column width="48%"}
