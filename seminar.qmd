@@ -355,7 +355,9 @@ Ví dụ: SEM11 — Omission (thiếu nội dung); MOR02 — Nominal Features (�
 :::
 
 ::: {.notes}
-Giữ: SOC01 Register Mismatch; PRA01 MWEs/Proverbs, PRA02 Speech Acts/Illocutionary Force, PRA03 Discourse Marker Mismatch. SEM01 Named Entity, 02 Wrong term, 03 Overtranslation, 04 Undertranslation, 05 Unidiomatic Style, 06 Awkward Style, 07 Unintelligible, 08 Measurement Units, 09 Polysemy Failure, 10 Addition, 11 Omission, 12 Untranslated, 13 Hallucination, 14 Pronouns. MOR01 Verbal Features, 02 Nominal Features. ORT01 Typo/Slip, 02 Unconventional Spelling, 03 Number Format, 04 Currency, 05 Time format, 06 Punctuation; GRA01 Character Encoding. Bỏ theo scope: Standardization Interference (MSA), Wrong Dialect, Coverage, Cross-Variety Interference (phương ngữ), Inconsistent with terminology resource (glossary). Xác nhận thêm: Code Switching, Transliteration, Inconsistent use of terminology, Inconsistent Style, Address Format, Date format, Inconsistent Spelling, Telephone. Lý do: cần hiện tượng chuyển mã/phiên âm, bằng chứng lặp hoặc quy ước đích. Ví dụ bắp/ngô đều hợp lệ. Nguồn: taxonomy, mục 3-4.
+Giữ: SOC01 Register Mismatch; PRA01 MWEs/Proverbs, PRA02 Speech Acts/Illocutionary Force, PRA03 Discourse Marker Mismatch. SEM01 Named Entity, 02 Wrong term, 03 Overtranslation, 04 Undertranslation, 05 Unidiomatic Style, 06 Awkward Style, 07 Unintelligible, 08 Measurement Units, 09 Polysemy Failure, 10 Addition, 11 Omission, 12 Untranslated, 13 Hallucination, 14 Pronouns. MOR01 Verbal Features, 02 Nominal Features. ORT01 Typo/Slip, 02 Unconventional Spelling, 03 Number Format, 04 Currency, 05 Time format, 06 Punctuation; GRA01 Character Encoding. 
+Bỏ theo scope: Standardization Interference (MSA), Wrong Dialect, Coverage, Cross-Variety Interference (phương ngữ), Inconsistent with terminology resource (glossary). 
+Xác nhận thêm: Code Switching, Transliteration, Inconsistent use of terminology, Inconsistent Style, Address Format, Date format, Inconsistent Spelling, Telephone. Lý do: cần hiện tượng chuyển mã/phiên âm, bằng chứng lặp hoặc quy ước đích. Ví dụ bắp/ngô đều hợp lệ. Nguồn: taxonomy, mục 3-4.
 
 Sau khi chọn nhãn, cần thống nhất cách xử lý những lỗi có thể thuộc nhiều nhãn.
 :::
@@ -470,11 +472,16 @@ Từ thiết kế này, nhóm xác định đầu ra và lộ trình triển kha
 :::
 ::::
 
-[LQM (2026)](https://aclanthology.org/2026.findings-acl.2012.pdf) - [MQM (2014)](https://www.semanticscholar.org/paper/Multidimensional-Quality-Metrics-(MQM)%3A-A-Framework-Lommel-Uszkoreit/774e33248ef2bc5971e17702a5ad6308a16de551) - [Agrawal et al. (2024)](https://arxiv.org/abs/2405.18348)
+[LQM (2026)](https://aclanthology.org/2026.findings-acl.2012.pdf) - [MQM (2014)](https://www.semanticscholar.org/paper/Multidimensional-Quality-Metrics-(MQM)%3A-A-Framework-Lommel-Uszkoreit/774e33248ef2bc5971e17702a5ad6308a16de551) 
 
 ::: {.notes}
 Bộ tiêu chí 27 nhãn đề xuất và thiết kế thực nghiệm là đầu ra của giai đoạn chuẩn bị. Tạo bộ dữ liệu đánh giá và báo cáo loại lỗi mà từng metric nhận diện tốt hoặc chưa tốt. Giai đoạn tiếp theo triển khai pilot, khóa taxonomy, thu thập đánh giá và phân tích độ nhạy theo loại lỗi. Ước tính 195,2 giờ gán nhãn, chưa gồm phân xử, thu thập và phân tích. Tài liệu tham khảo bổ sung về dữ liệu: PhoMT (2021), MTet (2022); mã nguồn LQM: https://github.com/UBC-NLP/LQM_MT.
 :::
+
+## Tài liệu tham khảo
+- Lommel, A., Uszkoreit, H. (2014). *Multidimensional Quality Metrics (MQM): A Framework for Declaring and Describing Translation Quality Metrics*. [Semantic Scholar](https://www.semanticscholar.org/paper/Multidimensional-Quality-Metrics-(MQM)%3A-A-Framework-Lommel-Uszkoreit/774e33248ef2bc5971e17702a5ad6308a16de551)
+- *LQM: Linguistically Motivated Multidimensional Quality Metrics for Machine Translation*. [alphaXiv](https://www.alphaxiv.org/pdf/2604.18490)
+
 
 ## Cảm ơn thầy và các bạn đã lắng nghe. {.end-cover data-footer="false"}
 
