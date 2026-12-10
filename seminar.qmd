@@ -387,19 +387,15 @@ Các quy tắc này được kiểm chứng thông qua pilot và đánh giá con
 
 :::: {.columns}
 ::: {.column width="50%"}
-### Pilot — 90 lượt
+### Development test — 90 lượt
 
 - 3 người $\times$ 30 bản dịch
-- Trung vị $\leq$ 4 phút/lượt
-- Alpha, Jaccard, weighted kappa $\geq$ 0,60
-- Unmapped (lỗi ngoài bộ nhãn) $\leq$ 10%
 :::
 ::: {.column width="50%"}
 ### Test — 1.920 lượt
 
 - Khóa taxonomy trước kiểm thử
 - 2 người $\times$ 960 bản dịch
-- Người thứ ba phân xử
 - Khảo sát ngoài bổ trợ
 :::
 ::::
