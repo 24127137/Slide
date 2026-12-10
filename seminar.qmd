@@ -2,7 +2,7 @@
 pagetitle: "Đánh giá chất lượng văn bản tiếng Việt"
 lang: vi
 ---
-## 01. LQM cho đánh giá dịch máy Anh-Việt {data-footer="false" .lqm-cover}
+## LQM cho đánh giá dịch máy Anh-Việt {data-footer="false" .lqm-cover}
 
 ### Hiệu chỉnh bộ tiêu chí LQM và kiểm chứng các metric đánh giá dịch máy Anh-Việt
 
