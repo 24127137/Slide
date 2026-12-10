@@ -220,7 +220,7 @@ Bước đầu tiên là xác định quy mô và thành phần dữ liệu.
 :::
 ::::
 
-Pilot (thực nghiệm thí điểm) riêng: 100 bản dịch.
+Development test (thực nghiệm thí điểm): 90 bản dịch.
 
 ::: {.notes}
 Thiết kế chốt 240 natural và 80 challenge source độc lập. Context extension tái sử dụng 80 câu nguồn hội thoại/kể chuyện, nên không tăng số source độc lập. Pilot gồm 24 natural và 10 challenge source, tạo 100 bản dịch. Nguồn dự kiến: Wikinews, Wikibooks, Pratham Books và Federal Register. Nhóm lựa chọn nguồn dữ liệu kiểm thử riêng để giảm nguy cơ trùng với dữ liệu huấn luyện, đặc biệt của EnViT5.  Natural được lấy theo quota độ dài 1-80 từ tiếng Anh, seed 42, tối đa hai target/document. Giấy phép, nguồn truy cập và quota là các điều kiện kiểm soát dữ liệu của thiết kế.
@@ -351,7 +351,7 @@ Ví dụ: SEM11 — Omission (thiếu nội dung); MOR02 — Nominal Features (�
 ::::
 
 ::: {.fragment}
-5 nhãn ngoài phạm vi; 8 nhãn cần xác nhận qua tập nguồn và pilot.
+5 nhãn ngoài phạm vi; 8 nhãn cần xác nhận qua tập nguồn và development test.
 :::
 
 ::: {.notes}
@@ -387,9 +387,9 @@ Các quy tắc này được kiểm chứng thông qua pilot và đánh giá con
 
 :::: {.columns}
 ::: {.column width="50%"}
-### Pilot — 300 lượt
+### Pilot — 90 lượt
 
-- 3 người $\times$ 100 bản dịch
+- 3 người $\times$ 30 bản dịch
 - Trung vị $\leq$ 4 phút/lượt
 - Alpha, Jaccard, weighted kappa $\geq$ 0,60
 - Unmapped (lỗi ngoài bộ nhãn) $\leq$ 10%
@@ -466,8 +466,8 @@ Từ thiết kế này, nhóm xác định đầu ra và lộ trình triển kha
 
 . . .
 
-- Thực nghiệm thí điểm (pilot).
-- Hoàn thiện taxonomy v1.0.
+- Thực nghiệm thí điểm (development test).
+- Hoàn thiện taxonomy.
 - Thu thập dữ liệu đánh giá.
 - Thực hiện meta-evaluation.
 - Phân tích kết quả theo loại lỗi.

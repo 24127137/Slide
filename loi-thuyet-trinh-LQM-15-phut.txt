@@ -1,0 +1,196 @@
+LỜI THUYẾT TRÌNH SEMINAR LQM — 15 PHÚT
+Mạch trình bày: Vấn đề → Cơ sở nghiên cứu → Câu hỏi nghiên cứu → Thiết kế → Kiểm chứng → Đầu ra.
+Thời lượng từng slide là dự kiến, đã tính thời gian chuyển ý. Không đọc tiêu đề hoặc chỉ dẫn thời gian thành tiếng.
+
+SLIDE 01. GIỚI THIỆU (0:20)
+
+Em xin chào thầy và các bạn. Hôm nay nhóm em trình bày định hướng nghiên cứu về hiệu chỉnh bộ tiêu chí LQM và kiểm chứng các metric đánh giá dịch máy Anh–Việt.
+
+Để bắt đầu, nhóm đặt ra một vấn đề: khi mô hình sinh ra một bản dịch, chúng ta dựa vào đâu để xác định bản dịch đó có chất lượng tốt?
+
+SLIDE 02. CÁC HƯỚNG ĐÁNH GIÁ DỊCH MÁY (1:25)
+
+Hiện nay có hai hướng chính: đánh giá tự động và đánh giá bởi con người.
+
+Ở hướng tự động, BLEU và chrF++ dựa trên mức độ tương đồng với bản dịch tham chiếu. BERTScore sử dụng biểu diễn ngữ nghĩa, COMET và xCOMET sử dụng mô hình học đánh giá chất lượng. COMETKiwi đánh giá dựa trên câu nguồn và bản dịch, còn Gemma đại diện cho hướng sử dụng mô hình ngôn ngữ lớn để chấm điểm.
+
+Ở hướng đánh giá bởi con người, hai yếu tố truyền thống là Adequacy và Fluency. Adequacy là mức độ truyền tải đúng và đầy đủ nội dung câu nguồn. Fluency là mức độ tự nhiên, trôi chảy của bản dịch trong ngôn ngữ đích.
+
+Ví dụ, câu “I bought three books” được dịch thành “Tôi mua ba con sách”. Nội dung chính vẫn được bảo toàn nhưng cách dùng loại từ chưa tự nhiên. Ngược lại, “Tôi mua hai quyển sách” rất tự nhiên nhưng sai số lượng. Như vậy, hai yếu tố này không nhất thiết đồng biến.
+
+Để biết cụ thể bản dịch sai ở đâu và sai như thế nào, MQM và LQM tiếp cận theo hướng phân loại lỗi đa chiều: xác định vùng lỗi, loại lỗi và mức độ nghiêm trọng.
+
+Việc dùng kết quả đánh giá bởi con người làm chuẩn đối chiếu để kiểm chứng các metric tự động được gọi là Meta-evaluation. Đây là hướng tiếp cận chính của đề tài.
+
+SLIDE 03. THÁCH THỨC CỦA TIẾNG VIỆT (0:45)
+
+Khi đưa bài toán này về dịch Anh–Việt, chúng ta cần xem xét những đặc điểm riêng của tiếng Việt.
+
+Chẳng hạn, đại từ I và you trong tiếng Anh có thể được dùng trong nhiều tình huống. Nhưng trong tiếng Việt, cách xưng hô còn phụ thuộc vào quan hệ giữa người nói và người nghe. Khi người con nói với mẹ, “Tôi gọi bạn sau” truyền tải được hành động chính nhưng không phù hợp vai vế.
+
+Tương tự, “ba con sách” là lỗi loại từ, còn “bàn” thay vì “bán” có thể làm thay đổi ý nghĩa.
+
+Vậy làm thế nào để phân biệt được bản chất của những lỗi này? Trước hết, nhóm tìm hiểu cách tổ chức lỗi trong MQM và LQM.
+
+SLIDE 04. MQM (0:45)
+
+MQM, viết tắt của Multidimensional Quality Metrics, là khung đánh giá chất lượng đa chiều. Có hai đặc điểm quan trọng.
+
+Thứ nhất, MQM tổ chức lỗi thành cây phân cấp, từ nhóm tổng quát đến tiêu chí chi tiết. Thứ hai, loại lỗi và mức độ nghiêm trọng được đánh giá độc lập.
+
+Ví dụ, một lỗi chính tả có thể chỉ ảnh hưởng nhỏ đến việc đọc, nhưng nếu làm thay đổi nội dung thì mức độ nghiêm trọng có thể cao hơn.
+
+Người đánh giá sẽ xác định vùng lỗi, chọn loại lỗi, sau đó gán mức độ nghiêm trọng và quy đổi thành điểm phạt.
+
+Kế thừa cách đánh giá này, LQM tổ chức lại các tiêu chí theo những bình diện ngôn ngữ học.
+
+SLIDE 05. LQM VÀ SÁU NHÓM LỖI (0:50)
+
+LQM, viết tắt của Linguistic Quality Metrics, là bộ tiêu chí chất lượng ngôn ngữ. Để hiểu sáu nhóm lỗi, chúng ta có thể hình dung mỗi nhóm trả lời một câu hỏi.
+
+Ngôn ngữ học xã hội: cách nói có phù hợp với vai vế và tình huống không? Ngữ dụng: bản dịch có truyền tải đúng ý định giao tiếp không? Ngữ nghĩa: nội dung có chính xác không? Hình thái – cú pháp: các đặc trưng ngữ pháp có đúng không? Chính tả: cách viết có đúng quy ước không? Và biểu diễn ký tự: văn bản có được hiển thị đúng không?
+
+Quay lại ví dụ ban đầu, lỗi xưng hô, lỗi loại từ và lỗi dấu thanh có thể được phân tích theo những bình diện tương ứng.
+
+Cách tổ chức này là cơ sở để nhóm lựa chọn LQM cho nghiên cứu Anh–Việt.
+
+SLIDE 06. ĐỘNG LỰC NGHIÊN CỨU (0:55)
+
+Từ thực nghiệm trên tiếng Ả Rập của nghiên cứu LQM gốc, nhóm quan tâm đến hai kết quả.
+
+Thứ nhất là độ đồng thuận giữa những người đánh giá. Ở cấp sáu nhóm lớn, F1 đạt 0,662; ở cấp nhãn chi tiết, chỉ số đạt 0,484; khi yêu cầu khớp cả vùng lỗi, nhãn và mức độ nghiêm trọng, chỉ số đạt 0,388.
+
+Kết quả này tạo động lực cho nhóm lựa chọn các tiêu chí phù hợp với dữ liệu Anh–Việt và xây dựng quy tắc phân loại thống nhất.
+
+Thứ hai, tương quan Spearman giữa spBLEU và LQM đạt 0,322 trong nghiên cứu gốc. Từ đó, nhóm mở rộng phạm vi đối chiếu sang các metric hiện đại như COMET, xCOMET và mô hình ngôn ngữ lớn chấm điểm.
+
+Hai kết quả dẫn đến hai nhiệm vụ: xây dựng bộ tiêu chí LQM-VI và sử dụng kết quả gán nhãn để kiểm chứng các metric tự động.
+
+SLIDE 07. PHẠM VI VÀ CÂU HỎI NGHIÊN CỨU (0:45)
+
+Nhóm tập trung vào dịch Anh–Việt hiện đại ở cấp câu hoặc lượt hội thoại. Đối tượng nghiên cứu là phương pháp đánh giá chất lượng dịch.
+
+Trong phạm vi đó, nhóm đặt ra ba câu hỏi.
+
+RQ1: cần lựa chọn những tiêu chí nào của LQM cho tiếng Việt, và bộ tiêu chí đạt độ bao phủ, độ đồng thuận ra sao?
+
+RQ2: điểm số và thứ hạng của metric tự động tương ứng với kết quả đánh giá bởi con người đến mức nào?
+
+RQ3: từng metric có độ nhạy như thế nào đối với các hiện tượng lỗi đặc thù của tiếng Việt?
+
+Để trả lời ba câu hỏi này, nhóm xây dựng một quy trình thực nghiệm chung.
+
+SLIDE 08. TỔNG QUAN THIẾT KẾ (0:40)
+
+Quy trình gồm ba giai đoạn. Đầu tiên là chuẩn bị câu nguồn, bản dịch tham chiếu và sinh bản dịch từ các mô hình.
+
+Tiếp theo, nhóm triển khai hai nhánh đánh giá song song trên cùng những bản dịch. Nhánh thủ công xác định và phân loại lỗi bằng LQM-VI. Nhánh tự động tính điểm bằng các metric đã chọn.
+
+Cuối cùng, nhóm đối chiếu kết quả hai nhánh để phân tích mức độ tương ứng và độ nhạy với từng loại lỗi.
+
+Để triển khai quy trình, trước hết nhóm cần một tập dữ liệu bao phủ nhiều hiện tượng ngôn ngữ.
+
+SLIDE 09. QUY MÔ VÀ LĨNH VỰC DỮ LIỆU (0:55)
+
+Nhóm lựa chọn sáu lĩnh vực: tin tức – kinh tế, khoa học – công nghệ, hướng dẫn – đời sống, hội thoại, kể chuyện – văn hóa và hành chính.
+
+Mỗi lĩnh vực tạo cơ hội khảo sát những loại lỗi khác nhau. Chẳng hạn, khoa học có thuật ngữ và đơn vị đo lường; hội thoại có xưng hô và ý định giao tiếp.
+
+Về quy mô, nhóm sử dụng 240 câu nguồn tự nhiên, mỗi lĩnh vực 40 câu. Ba mô hình dịch tạo thành 720 bản dịch. Nhóm bổ sung 80 bản dịch có ngữ cảnh và 160 bản dịch từ 80 cặp thử thách.
+
+Tổng cộng, tập kiểm thử chính gồm 960 bản dịch trên 320 câu nguồn độc lập. Ngoài ra, nhóm xây dựng riêng tập Pilot, tức thực nghiệm thí điểm, gồm 100 bản dịch để hoàn thiện quy trình đánh giá.
+
+SLIDE 10. MÔ HÌNH DỊCH VÀ NGỮ CẢNH (0:50)
+
+Nhóm lựa chọn EnViT5, NLLB-200 distilled 600M và Qwen3-8B, đại diện cho ba hướng tiếp cận: dịch chuyên Anh–Việt, dịch đa ngôn ngữ và mô hình ngôn ngữ lớn.
+
+Có hai điều kiện thực nghiệm. S0 là Sentence-only, tức mô hình chỉ nhận câu nguồn. Cả ba mô hình đều chạy ở điều kiện này.
+
+S1 là Context-aware, tức dịch có ngữ cảnh. Nhóm sử dụng Qwen trên 80 câu hội thoại và kể chuyện, bổ sung thông tin về lượt trước, lượt sau, người nói và người nghe.
+
+So sánh trên cùng câu nguồn và cùng mô hình giúp nhóm khảo sát ảnh hưởng của ngữ cảnh đến bản dịch và đối chiếu với kết quả metric.
+
+Bên cạnh lỗi tự nhiên, nhóm còn chủ động tạo những cặp bản dịch để kiểm tra độ nhạy với lỗi.
+
+SLIDE 11. CHALLENGE SET (0:55)
+
+Challenge set, hay tập dữ liệu thử thách, gồm những cặp bản dịch được thiết kế để kiểm tra phản ứng của metric trước các thay đổi cụ thể.
+
+Nhóm xây dựng 80 cặp, gồm 60 cặp đúng – sai để kiểm tra khả năng phân biệt bản dịch chứa lỗi; 10 cặp Paraphrase, tức diễn đạt tương đương, để kiểm tra tính ổn định; và 10 cặp nhẹ – nặng để kiểm tra khả năng phản ánh mức độ ảnh hưởng của lỗi.
+
+Ví dụ trên slide, “Công ty không tăng giá” và “Công ty tăng giá” chỉ khác từ “không”, nhưng nội dung đã đảo ngược. Metric cần phản ánh được sự khác biệt này.
+
+Nhờ các cặp thử thách, nhóm có thể khảo sát độ nhạy theo từng hiện tượng lỗi. Vậy nhóm sử dụng bộ tiêu chí nào để đánh giá những bản dịch đã chuẩn bị?
+
+SLIDE 12. LỰA CHỌN BỘ TIÊU CHÍ (1:05)
+
+Từ 40 tiêu chí LQM gốc, nhóm đề xuất giữ 27 tiêu chí, bảo toàn sáu nhóm lỗi.
+
+Việc tinh giản hướng đến bốn mục tiêu: tăng độ đồng thuận, giảm sự phân vân khi chọn nhãn, tập trung vào lỗi phù hợp với dữ liệu và giảm thời gian đánh giá. Đồng thời, nhóm hướng đến bảo toàn khả năng phát hiện lỗi nghiêm trọng.
+
+Căn cứ lựa chọn là phạm vi dữ liệu. Mỗi tiêu chí được xem xét dựa trên bốn yếu tố: phù hợp với cặp ngôn ngữ Anh–Việt, có đủ bằng chứng ở cấp câu hoặc lượt hội thoại, có cơ hội xuất hiện trong sáu lĩnh vực và phù hợp mục tiêu nghiên cứu.
+
+Nhóm giữ nguyên định nghĩa và nhóm gốc của các tiêu chí được lựa chọn. Loại lỗi và mức độ nghiêm trọng vẫn được đánh giá độc lập. Một lỗi chính tả chẳng hạn vẫn có thể gây hậu quả nghiêm trọng nếu làm đổi nghĩa.
+
+Vậy cụ thể những tiêu chí nào được giữ lại và những tiêu chí nào được đề xuất bỏ?
+
+SLIDE 13. LQM-VI: GIỮ GÌ, BỎ GÌ? (0:55)
+
+Nhóm giữ những tiêu chí có ý nghĩa trực tiếp với dữ liệu, chẳng hạn thiếu nội dung, sai thuật ngữ và đặc trưng danh từ. Tiêu chí thiếu nội dung có thể áp dụng ở cả sáu lĩnh vực; sai thuật ngữ phù hợp với khoa học; đặc trưng danh từ giúp nhận diện lỗi loại từ.
+
+Trong 13 tiêu chí đề xuất bỏ, năm tiêu chí nằm ngoài phạm vi hiện tại. Ví dụ, tiêu chí sai phương ngữ không phù hợp vì nhóm chấp nhận những biến thể vùng miền hợp lệ như “bắp” và “ngô”.
+
+Tám tiêu chí còn lại được xác nhận qua tập nguồn và Pilot. Chẳng hạn, đánh giá văn phong thiếu nhất quán cần đủ ngữ cảnh để đối chiếu.
+
+Như vậy, số lượng 27 tiêu chí là kết quả của phương pháp lựa chọn dựa trên dữ liệu. Sau khi chọn nhãn, nhóm cần thống nhất cách sử dụng chúng.
+
+SLIDE 14. GÁN NHÃN THỦ CÔNG (1:05)
+
+Trong quá trình đánh giá, một lỗi có thể có đặc điểm tương ứng với nhiều nhãn. Nhóm xây dựng nguyên tắc mỗi lỗi độc lập chỉ nhận một nhãn và một mức độ nghiêm trọng.
+
+Ví dụ, dịch rộng nghĩa và thiếu nội dung đều liên quan đến mất thông tin. Nếu “poodle” được dịch thành “chó”, nghĩa của từ đã rộng hơn, nên chọn lỗi dịch rộng nghĩa. Nếu một mệnh đề bị bỏ hoàn toàn, chọn lỗi thiếu nội dung.
+
+Tương tự, nếu cách xưng hô xác định đúng người nhưng không phù hợp vai vế thì chọn lỗi văn phong; nếu đại từ chỉ sai người thì chọn lỗi đại từ.
+
+Với ví dụ “three books” thành “ba con sách”, lỗi trực tiếp là sử dụng sai loại từ, nên chọn MOR02. Nội dung chính vẫn được bảo toàn nên đây có thể là lỗi nhẹ.
+
+Nhóm sử dụng OTHER để ghi nhận lỗi ngoài bộ nhãn và UNCERTAIN khi chưa đủ bằng chứng. Những quy tắc này giúp thống nhất cách phân loại và tránh tính điểm phạt hai lần cho cùng một lỗi.
+
+Bước tiếp theo là kiểm chứng khả năng áp dụng bộ tiêu chí bằng Pilot.
+
+SLIDE 15. RQ1: PILOT VÀ ĐÁNH GIÁ BỞI CON NGƯỜI (1:05)
+
+Để trả lời RQ1, nhóm tổ chức đánh giá theo hai giai đoạn: thí điểm và kiểm thử chính thức.
+
+Ở giai đoạn thí điểm, ba thành viên đánh giá độc lập 100 bản dịch, tương ứng 300 lượt. Nhóm đo độ đồng thuận về việc có lỗi hay không bằng Alpha, sự tương đồng giữa các nhóm lỗi bằng Jaccard, và độ đồng thuận về mức độ nghiêm trọng bằng Weighted Kappa.
+
+Mục tiêu vận hành là các chỉ số đồng thuận đạt ít nhất 0,60, thời gian trung vị không quá bốn phút và tỷ lệ lỗi ngoài bộ nhãn không quá 10%. Nhóm cũng đo mức độ phân vân và tỷ lệ phát hiện lỗi, đặc biệt là lỗi nặng và nghiêm trọng.
+
+Kết quả Pilot được sử dụng để hoàn thiện và khóa bộ tiêu chí trước kiểm thử. Trong tập kiểm thử chính, mỗi bản dịch được hai người đánh giá độc lập, người thứ ba phân xử bất đồng. Tổng cộng có 1.920 lượt đánh giá độc lập, kèm khảo sát bên ngoài để bổ trợ.
+
+Kết quả đã thống nhất là cơ sở trả lời hai câu hỏi nghiên cứu còn lại.
+
+SLIDE 16. RQ2–RQ3: META-EVALUATION (1:10)
+
+Để đối chiếu hai hướng đánh giá, nhóm quy đổi lỗi thành điểm chất lượng. Ba mức Minor, Major và Critical, tức nhẹ, nặng và nghiêm trọng, lần lượt có điểm phạt 1, 5 và 25. Tổng điểm phạt được chuẩn hóa theo số từ câu nguồn rồi đổi dấu, để điểm càng cao thể hiện chất lượng càng tốt. Đây là quy ước tính điểm của nhóm.
+
+Trên cùng các bản dịch, nhóm tính điểm bảy metric trên slide.
+
+Đối với RQ2, Pearson đo tương quan tuyến tính giữa các điểm số, còn Spearman đo tương quan thứ hạng. Pairwise Accuracy, tức độ chính xác xếp hạng cặp, kiểm tra metric có chọn bản dịch tốt hơn giống người đánh giá hay không.
+
+Đối với RQ3, nhóm phân tích kết quả trên các cặp thử thách: khả năng phân biệt đúng – sai, nhẹ – nặng và sự ổn định giữa hai cách diễn đạt tương đương. Nhóm cũng khảo sát lỗi xưng hô, ngữ nghĩa và ngữ dụng trong điều kiện có và không có ngữ cảnh.
+
+Qua đó, nghiên cứu hướng đến xác định mức độ tương ứng của từng metric với đánh giá bởi con người và khả năng phản ánh từng hiện tượng ngôn ngữ.
+
+SLIDE 17. KẾT QUẢ KỲ VỌNG VÀ HƯỚNG TRIỂN KHAI (0:35)
+
+Trong giai đoạn chuẩn bị, nhóm đã xây dựng bộ 27 tiêu chí đề xuất, quy tắc và biểu mẫu gán nhãn, đồng thời hoàn thiện thiết kế thực nghiệm.
+
+Giai đoạn tiếp theo gồm triển khai Pilot, khóa bộ tiêu chí, thu thập dữ liệu đánh giá và thực hiện Meta-evaluation.
+
+Ba đầu ra nhóm hướng đến là bộ tiêu chí LQM-VI phù hợp với dữ liệu Anh–Việt, tập dữ liệu đánh giá có cấu trúc và kết quả phân tích độ nhạy của các metric theo từng loại lỗi.
+
+SLIDE 18. KẾT THÚC (0:10)
+
+Trên đây là phần trình bày định hướng nghiên cứu của nhóm em. Em xin cảm ơn thầy và các bạn đã lắng nghe. Nhóm mong nhận được những câu hỏi và góp ý.
+
